@@ -5,8 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الشبح برو — كتالوج البرنامج والتحميل</title>
 <meta name="description" content="الشبح برو: برنامج محاسبة ومخزن لمحلات الموبايلات — بيع وشرا بالفاتورة، مخزن بالسيريال، خزنة ودرج، ديون وتقسيط، شركا، موظفين وحضور. للموبايل والكمبيوتر.">
+<!-- 🖼️ معاينة اللينك فى الواتساب/فيسبوك: الصورة لازم لينك كامل وحجمها صغير (og.jpg ≈ ١٥٠ ك.ب) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="الشبح برو">
+<meta property="og:url" content="https://zpzz300-rgb.github.io/alshabh-releases/">
 <meta property="og:title" content="الشبح برو — المحل كله فى جيبك">
-<meta property="og:description" content="حمّل البرنامج للموبايل والكمبيوتر، واتفرج على الشرح، واعرف كل حاجة سؤال وجواب.">
+<meta property="og:description" content="برنامج محاسبة ومخزن لمحلات الموبايلات · حمّل للموبايل والكمبيوتر · الشرح خطوة بخطوة وسؤال وجواب بالبلدى">
+<meta property="og:image" content="https://zpzz300-rgb.github.io/alshabh-releases/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070C1C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
@@ -87,6 +97,31 @@
   html, body { overflow-x:hidden; }
   .tscroll { overflow-x:auto; border-radius:18px; }
   td kbd { white-space:nowrap; }
+  /* 📘 الشرح خطوة بخطوة */
+  .gtip { background:rgba(255,197,61,.1); border:1px dashed var(--amber); border-radius:16px; padding:12px 16px; margin-bottom:14px; }
+  details.gd { background:linear-gradient(180deg, rgba(17,28,63,.95), rgba(13,21,48,.95)); border:1px solid var(--line); border-radius:18px; margin-bottom:10px; overflow:hidden; }
+  details.gd summary { cursor:pointer; list-style:none; padding:14px 18px; display:flex; gap:12px; align-items:center; font-weight:900; font-size:19px; }
+  details.gd summary::-webkit-details-marker { display:none; }
+  details.gd summary .ic { font-size:26px; }
+  details.gd summary small { display:block; color:var(--grey); font-weight:500; font-size:14px; }
+  details.gd summary::after { content:'＋'; margin-inline-start:auto; color:var(--amber); font-size:22px; }
+  details.gd[open] summary::after { content:'－'; }
+  details.gd[open] summary { border-bottom:1px solid var(--line); }
+  details.gd ol { list-style:none; counter-reset:g; padding:10px 18px 4px; }
+  details.gd ol li { counter-increment:g; position:relative; padding:8px 0; padding-inline-start:44px; border-top:1px dashed var(--line); color:#D7E2FB; }
+  details.gd ol li:first-child { border-top:none; }
+  details.gd ol li::before { content:counter(g); position:absolute; inset-inline-start:0; top:8px; width:30px; height:30px; border-radius:50%;
+    background:var(--blue); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:15px; }
+  details.gd ol li b { color:var(--ink); }
+  details.gd .tip { margin:6px 18px 16px; padding:10px 14px; border-radius:12px; background:rgba(91,228,155,.1); border:1px solid rgba(91,228,155,.35); color:#CFF7E1; }
+  /* 📞 التواصل */
+  .contact { display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:linear-gradient(135deg, rgba(37,211,102,.16), rgba(17,28,63,.95));
+    border:1px solid rgba(37,211,102,.45); border-radius:20px; padding:18px 20px; }
+  .contact .who { font-size:22px; font-weight:900; }
+  .contact .num { direction:ltr; display:inline-block; font:800 20px Tajawal, sans-serif; color:var(--green); }
+  .btn.w { background:#25D366; color:#062b14; box-shadow:0 8px 26px rgba(37,211,102,.35); }
+  .fab { position:fixed; inset-inline-start:16px; bottom:16px; z-index:9; width:60px; height:60px; border-radius:50%; background:#25D366; display:flex;
+    align-items:center; justify-content:center; box-shadow:0 8px 26px rgba(0,0,0,.45); text-decoration:none; font-size:30px; }
   @media (max-width:560px) { .logo { font-size:50px; } h2 { font-size:32px; } .btn { width:100%; justify-content:center; }
     .grid, .vids { grid-template-columns:1fr; } table.keys th, table.keys td { padding:9px 8px; font-size:15px; } kbd { font-size:12px; padding:1px 5px; } }
 </style>
@@ -98,17 +133,20 @@
   <div class="sub">برنامج محاسبة ومخزن لمحلات الموبايلات — نفس البرنامج على الموبايل والكمبيوتر، وكله بالعربى.</div>
   <div class="dl">
     <a class="btn a" id="dl-android" href="https://github.com/zpzz300-rgb/alshabh-releases/releases/latest/download/alshabh-pos.apk">📱 حمّل للموبايل <small>أندرويد</small></a>
-    <a class="btn b" id="dl-windows" href="https://github.com/zpzz300-rgb/alshabh-releases/releases/latest">💻 حمّل للكمبيوتر <small>ويندوز</small></a>
+    <a class="btn b" id="dl-windows" href="https://github.com/zpzz300-rgb/alshabh-releases/releases/latest/download/alshabh-pos-windows.zip">💻 حمّل للكمبيوتر <small>ويندوز</small></a>
+    <a class="btn w" href="https://wa.me/201001005891?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%B4%D8%A8%D8%AD%20%D8%A8%D8%B1%D9%88" target="_blank" rel="noopener">💬 كلّمنا واتساب <small>أبو عمر</small></a>
   </div>
-  <div class="ver" id="ver">آخر نسخة بتتحمّل لوحدها من هنا دايماً</div>
+  <div class="ver" id="ver">الزرار بيحمّل آخر نسخة على طول — من غير أى صفحات</div>
 </header>
 
 <nav class="chips"><div class="wrap">
   <a href="#videos">🎬 الفيديوهات</a>
-  <a href="#features">⭐ المميزات</a>
   <a href="#start">🚀 تبدأ إزاى</a>
+  <a href="#guide">📘 الشرح خطوة بخطوة</a>
+  <a href="#features">⭐ المميزات</a>
   <a href="#keys">⌨️ اختصارات الكمبيوتر</a>
   <a href="#faq">❓ سؤال وجواب</a>
+  <a href="#contact">💬 كلّمنا</a>
 </div></nav>
 
 <main class="wrap">
@@ -123,26 +161,34 @@
     <div class="vids" id="vids"></div>
   </section>
 
+  <section id="start">
+    <h2>🚀 تبدأ إزاى</h2>
+    <p>من التحميل لحد أول فاتورة — ٦ خطوات.</p>
+    <div class="steps">
+      <div class="step"><b>نزّل البرنامج.</b><br>على الموبايل: دوس «حمّل للموبايل» فوق، وافتح الملف. لو التليفون سألك «تسمح بالتثبيت من المصدر ده؟» قوله «سماح».
+        على الكمبيوتر: دوس «حمّل للكمبيوتر»، فك الملف المضغوط، وشغّل <b>alshabh_pos.exe</b>.</div>
+      <div class="step"><b>اعمل حسابك.</b><br>«إنشاء حساب جديد» بإيميلك وكلمة سر، أو «الدخول بحساب Google». نفس الحساب ده هتدخل بيه من أى موبايل أو كمبيوتر.</div>
+      <div class="step"><b>جرّب على محل وهمى الأول (لو حابب).</b><br>من شاشة الدخول: «جرّب البرنامج على محل وهمى» — بضاعة وعملاء وفواتير جاهزين تلعب فيهم براحتك، فى ملف لوحده مايتخلطش بشغلك.</div>
+      <div class="step"><b>دخّل البضاعة.</b><br>«بضاعة أول المدة»، أو انسخ الأصناف من إكسل أو رسالة واتساب والصقها مرة واحدة. والبضاعة الجديدة بفاتورة شرا. (الشرح بالتفصيل تحت ⬇️)</div>
+      <div class="step"><b>ضيف الموظفين.</b><br>من «الموظفين» تديله كود الربط، ينزّل البرنامج على تليفونه ويدخل بيه، وانت تختار يعمل إيه ومايعملش إيه.</div>
+      <div class="step"><b>ابدأ البيع.</b><br>«بيع سريع»: دوّر على الصنف أو امسح الباركود، واقبض كاش أو انستا أو آجل. والفاتورة تتطبع أو تروح للزبون واتساب.</div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <h2>📘 الشرح خطوة بخطوة</h2>
+    <p>كل شغلانة فى المحل: بتتعمل إزاى، من أنهى زرار، بالترتيب. دوس على أى موضوع يفتح.</p>
+    <div class="gtip">💡 <b>مش لاقى شاشة؟</b> على الموبايل دوس علامة البحث 🔍 اللى فوق واكتب اسمها، وعلى الكمبيوتر دوس <kbd>Ctrl</kbd> + <kbd>K</kbd> واكتب — البرنامج يوديك عليها على طول.</div>
+    <div id="glist"></div>
+    <div class="empty" id="gempty">مفيش شرح بالكلمة دى — جرّب كلمة تانية.</div>
+  </section>
+
   <section id="features">
     <h2>⭐ كل المميزات</h2>
     <p>متقسمة زى أقسام المحل. دوس على أى قسم من فوق عشان تشوفه لوحده.</p>
     <div class="filters" id="ffilters"></div>
     <div class="grid" id="fgrid"></div>
     <div class="empty" id="fempty">مفيش ميزة بالكلمة دى — جرّب كلمة تانية.</div>
-  </section>
-
-  <section id="start">
-    <h2>🚀 تبدأ إزاى</h2>
-    <p>من التحميل لحد أول فاتورة.</p>
-    <div class="steps">
-      <div class="step"><b>نزّل البرنامج.</b><br>على الموبايل: دوس «حمّل للموبايل» فوق، وافتح الملف. لو التليفون سألك «تسمح بالتثبيت من المصدر ده؟» قوله «سماح».
-        على الكمبيوتر: دوس «حمّل للكمبيوتر»، فك الملف المضغوط، وشغّل <b>alshabh_pos.exe</b>.</div>
-      <div class="step"><b>جرّب على محل وهمى الأول (لو حابب).</b><br>من شاشة الدخول: «جرّب البرنامج على محل وهمى» — فيه بضاعة وعملاء وفواتير جاهزين تلعب فيهم براحتك، وملف لوحده خالص مايتخلطش بشغلك.</div>
-      <div class="step"><b>سجّل محلك وفعّل اشتراكك.</b><br>من «الدعم والاشتراك» تشوف باقتك وفاضل كام يوم، وتطلب التجديد أو تفعّل كود.</div>
-      <div class="step"><b>دخّل البضاعة.</b><br>«بضاعة أول المدة» من جدول المالك، أو انسخ الأصناف من إكسل أو رسالة واتساب والصقها مرة واحدة. والبضاعة الجديدة بفاتورة شرا — وتصوّر الكرتونة والذكاء الاصطناعى يقرا الموديل والسيريال.</div>
-      <div class="step"><b>ضيف الموظفين.</b><br>من «الموظفين» تديله كود الربط، ينزّل البرنامج على تليفونه ويدخل بيه، وانت تختار يعمل إيه ومايعملش إيه.</div>
-      <div class="step"><b>ابدأ البيع.</b><br>«بيع سريع» أو «فاتورة بيع»: دوّر على الصنف أو امسح الباركود، واقبض كاش أو انستا أو آجل. والفاتورة تتطبع أو تروح للزبون واتساب.</div>
-    </div>
   </section>
 
   <section id="keys">
@@ -156,20 +202,136 @@
     <p>كل اللى بيتسأل عن البرنامج، بالبلدى.</p>
     <div class="filters" id="qfilters"></div>
     <div id="qlist"></div>
-    <div class="empty" id="qempty">مفيش سؤال بالكلمة دى — جرّب كلمة تانية، أو ابعتلنا سؤالك من جوّه البرنامج («الدعم والشكاوى»).</div>
+    <div class="empty" id="qempty">مفيش سؤال بالكلمة دى — جرّب كلمة تانية، أو كلّمنا واتساب على طول ⬇️</div>
+  </section>
+
+  <section id="contact">
+    <h2>💬 كلّمنا</h2>
+    <p>عايز تشترك، أو عندك سؤال مش لاقيه هنا؟</p>
+    <div class="contact">
+      <div>
+        <div class="who">أبو عمر</div>
+        <div>واتساب: <span class="num">0100 100 5891</span></div>
+      </div>
+      <a class="btn w" style="margin-inline-start:auto" href="https://wa.me/201001005891?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%B4%D8%A8%D8%AD%20%D8%A8%D8%B1%D9%88" target="_blank" rel="noopener">💬 ابعت رسالة واتساب</a>
+    </div>
   </section>
 </main>
 
+<a class="fab" href="https://wa.me/201001005891?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%B4%D8%A8%D8%AD%20%D8%A8%D8%B1%D9%88" target="_blank" rel="noopener" aria-label="واتساب أبو عمر">💬</a>
+
 <footer class="wrap">
   الشبح برو — برنامج محاسبة ومخزن لمحلات الموبايلات · أندرويد وويندوز<br>
-  أى سؤال أو مشكلة: من جوّه البرنامج ← «الدعم والاشتراك» ← «الدعم والشكاوى»، والرد بيوصلك فى نفس الشاشة.
+  للاشتراك والاستفسار: أبو عمر · واتساب <span style="direction:ltr;display:inline-block">0100 100 5891</span><br>
+  ولو انت مشترك: من جوّه البرنامج ← «الدعم والاشتراك» ← «الدعم والشكاوى»، والرد بيوصلك فى نفس الشاشة.
 </footer>
 
 <script>
 // 🎬 الفيديوهات — حط لينك يوتيوب فى youtube (أى شكل: watch?v= أو youtu.be أو shorts) والصفحة تعرضه لوحدها.
 const VIDEOS = [
   { title: 'الشبح برو — الجزء الأول', sub: 'البيع والشرا، المخزن بالسيريال، الخزنة والدرج، الموظفين، والمساعد الذكى', youtube: 'https://youtu.be/r1ICqDWghAg' },
-  { title: 'الشبح برو — الجزء التانى', sub: 'البحث بالعربى، حكاية رأس المال، الشركا، العملا والكشوفات، الحضور بالموقع', youtube: '' },
+  { title: 'الشبح برو — الجزء التانى', sub: 'البحث بالعربى، حكاية رأس المال، الشركا، العملا والكشوفات، الحضور بالموقع', youtube: 'https://youtu.be/UXzwIHfEaAs' },
+];
+
+// 📘 الشرح خطوة بخطوة: [أيقونة، العنوان، سطر تحته، الخطوات، نصيحة]
+const GUIDE = [
+  ['📲', 'تنزيل البرنامج وتسطيبه', 'موبايل أندرويد أو كمبيوتر ويندوز', [
+    '<b>الموبايل:</b> دوس «حمّل للموبايل» فوق — الملف بينزل على طول (حوالى ٧٠ ميجا).',
+    'افتح الملف من الإشعارات أو من «التنزيلات». لو التليفون قال «تطبيق غير معروف» دوس «الإعدادات» وفعّل «السماح من المصدر ده» وارجع دوس «تثبيت».',
+    '<b>الكمبيوتر:</b> دوس «حمّل للكمبيوتر» — بينزل ملف مضغوط.',
+    'كليك يمين على الملف ← «<bdi>Extract All</bdi>» (فك الضغط) فى فولدر، وشغّل <b>alshabh_pos.exe</b>.',
+    'لو الويندوز طلّع شاشة زرقا «<bdi>Windows protected your PC</bdi>» دوس «<bdi>More info</bdi>» وبعدين «<bdi>Run anyway</bdi>».',
+  ], 'بعد كده البرنامج بيحدّث نفسه لوحده لما تنزل نسخة جديدة — مش محتاج تحمّل تانى.'],
+  ['🔑', 'إنشاء حسابك وأول دخول', 'حساب واحد لكل أجهزتك', [
+    'افتح البرنامج ودوس «إنشاء حساب جديد»، واكتب إيميلك وكلمة سر — أو دوس «الدخول بحساب Google» أسرع.',
+    'لو عملت بإيميل: هيوصلك إيميل تأكيد، افتحه ودوس اللينك (بص فى الـSpam لو مالقيتوش).',
+    'ادخل بنفس الإيميل وكلمة السر — ونفس الحساب ده تدخل بيه من الكمبيوتر وأى تليفون تانى، كلهم يبقوا محل واحد.',
+    'من «الدعم والاشتراك ← اشتراكك» تشوف باقتك وفاضل كام يوم، وتطلب التجديد أو تفعّل كود.',
+  ], 'نسيت كلمة السر؟ من شاشة الدخول «نسيت كلمة السر؟» وهيوصلك لينك تغييرها على الإيميل.'],
+  ['📦', 'تضيف أصنافك اللى عندك (بضاعة أول المدة)', 'البضاعة الموجودة فى المحل يوم ما بتبدأ', [
+    'افتح «بضاعة أول المدة» (من المخزن، أو دوّر عليها بالبحث 🔍).',
+    'الأصناف متقسمة قسم وتصنيف (جديد · مستعمل · أيكلود · إكسسوار …). اختار القسم ودوس <b>＋</b>.',
+    'اكتب الاسم، والكمية، وسعر الشرا، وسعر البيع — و<kbd>Enter</kbd> ينقلك للخانة اللى بعدها.',
+    '<b>عندك الأصناف فى إكسل أو رسالة واتساب؟</b> انسخها كلها والصقها — تنزل مرة واحدة من غير كتابة.',
+    'الجهاز اللى ليه سيريال: كل جهاز بكارت لوحده (السيريال والبطارية واللون والمساحة).',
+    'لما تخلص: اقفل أول المدة بكود المالك — كده محدش يقدر يغيّر فيها.',
+  ], 'أول المدة مابتطلّعش فلوس من الدرج ولا بتعمل دين على مورد — دى بس البضاعة اللى عندك أصلاً.'],
+  ['🛒', 'بضاعة جديدة من تاجر (فاتورة شرا)', 'أى حاجة بتشتريها بعد ما بدأت', [
+    'دوس «شراء سريع» من الرئيسية.',
+    'اختار المورد (أو ضيفه جديد).',
+    'دوّر على الصنف لو موجود، أو دوس «جهاز جديد» — وصوّر الكرتونة والذكاء الاصطناعى يقرا الموديل والمساحة والسيريال لوحده.',
+    'اكتب سعر الشرا وسعر البيع.',
+    'الدفع: كاش من الدرج، أو انستا، أو آجل على حساب المورد — أو مقسوم.',
+    'احفظ — المخزن يزيد لوحده، وتقدر تبعت الفاتورة للمورد واتساب.',
+  ], 'زبون جايب جهازه وعايز يبدّل؟ زرار «بدل»: تشترى جهازه وتبيعله الجديد فى عملية واحدة.'],
+  ['🧾', 'البيع', 'من أول ما الزبون يقف لحد الفاتورة', [
+    'دوس «بيع سريع».',
+    'دوّر على الصنف بالاسم (عربى أو إنجليزى)، أو امسح الباركود بالقارئ أو بكاميرا الموبايل.',
+    'لو عندك كذا جهاز بنفس الاسم، البرنامج يسألك «أنهى واحد فى إيدك؟» — بص على آخر ٤ أرقام من السيريال واختار.',
+    'اختار العميل لو هيدفع آجل (أو سيبها «بدون عميل» للكاش).',
+    'الدفع: دفع نقدى، أو انستا، أو دفع آجل — أو قسّمها؛ والبرنامج يقولك «التوزيع مظبوط».',
+    'خصم؟ اكتبه — بس مايعدّيش أقل سعر بيع.',
+    'دوس «حفظ الفاتورة» (على الكمبيوتر <kbd>F9</kbd>) — وتتطبع أو تروح للزبون واتساب.',
+  ], 'على الكمبيوتر: <kbd>F2</kbd> يضيف صنف · <kbd>F4</kbd> المبلغ كله كاش · <kbd>F9</kbd> حفظ.'],
+  ['👥', 'العملا والتحصيل والكشوفات', 'مين عليه فلوس وإزاى تحصّلها', [
+    'افتح «العملاء» ودوس <b>＋</b> لعميل جديد (الاسم والتليفون).',
+    'لما يشترى آجل، الفلوس تتسجل على حسابه لوحدها.',
+    'لما يدفع: «استلام فلوس» ← اختار العميل ← المبلغ ← واكتب ملاحظة (إجبارية — عشان أى حد يراجع يعرف إيه ده).',
+    'كشف حساب: افتح العميل ← ابعتله الكشف على الواتساب رسالة أو ملف، أو اطبعه.',
+    '«أعمار الديون»: العملا بالألوان — الأخضر لسه جديد والأحمر فات عليه ٣ شهور — وتبعت تذكير لكلهم مرة واحدة.',
+    'تقسيط؟ اعمل خطة بالأقساط ومواعيدها، والبرنامج يفكّرك.',
+  ], 'العميل بيقول الحساب غلط؟ كل حركة على حسابه مكتوب جنبها السبب والساعة واللى عملها.'],
+  ['💰', 'الخزنة والدرج كل يوم', 'تعرف كل جنيه فين', [
+    'افتح «الخزينة»: الدرج والانستا والمحافظ — كل جيب برصيده.',
+    'مصروف (كهربا · إيجار · أكل)؟ «صرف مصروف» واختار نوعه.',
+    'تحويل من الدرج للانستا أو العكس: من الخزينة «تحويل».',
+    'آخر اليوم: «عدّ الدرج» — تكتب الفلوس اللى فى إيدك، والبرنامج يقولك زاد ولا نقص وليه.',
+    '«الكشكول» لو عايز تكتب أى حاجة على السريع — بس بيحسب لوحده وارد وصادر وصافى اليوم.',
+  ], 'كل حركة فلوس متسجلة باسم اللى عملها وساعتها — لو الدرج نقص هتعرف من أول نظرة.'],
+  ['📊', 'المتابعة: كسبت كام وفلوسك فين', 'تقارير صاحب المحل', [
+    '«الملخص»: مبيعات ومصاريف وربح النهارده أو أى فترة.',
+    '«الأرباح والخسائر»: دوس على «صافى الربح» يفكلك الرقم سطر سطر — وربح كل قسم لوحده، ومقارنة بالشهر اللى فات.',
+    '«حكاية رأس المال»: كان معاك كام وبقى كام وليه — البضاعة والدرج والفلوس اللى برة عند الناس.',
+    '«لوحة المحل»: المحل يسوى كام، والمفروض يسوى كام، والناقص راح فين.',
+    '«توقع السيولة»: الخزنة هتكفى الأسبوع الجاى ولا لأ.',
+    'المساعد الذكى: اسأله بالكتابة أو بصوتك «كسبت كام النهارده؟» — وكل صبح بيقولك ملخص امبارح.',
+  ], 'زبون جنبك؟ دوسة على أيقونة العين والأرقام كلها تستخبى نجوم.'],
+  ['🔍', 'المراجعة والرقابة', 'تتأكد إن مفيش حاجة غلط ولا حد بيلعب', [
+    'كل فاتورة وكل حركة فلوس عليها اسم اللى عملها والساعة.',
+    '«سلة المحذوفات»: أى حاجة اتمسحت — مين مسحها ومن أنهى تليفون وليه.',
+    '«غرفة التحكم»: بتفحص الحسابات لوحدها وتقولك فين المشكلة قبل ما تكبر.',
+    'الجرد: «جرد بالمسح» (تعدّى بالقارئ على البضاعة) أو «جرد بالغياب» (قسم قسم: موجود ✅ ولا لأ ❌) — وأى فرق يتسجل بسبب.',
+    'عدّ الدرج كل يوم = الفلوس بتتراجع يومياً.',
+    'صلاحيات الموظفين وأقفال الشاشات: كل واحد يشوف ويعمل اللى انت سامح بيه بس.',
+  ], 'العمليات الحساسة (قفل أول المدة · تعديل كميات · مسح) بتحتاج كود المالك.'],
+  ['👷', 'الموظفين والحضور', 'تضيفهم وتحدد يعملوا إيه وتحسبهم', [
+    'افتح «الموظفين» وضيف الموظف — هيطلعلك <b>كود ربط</b>.',
+    'الموظف ينزّل البرنامج على تليفونه ويدخل بالكود — يبقى على نفس المحل.',
+    'اختار صلاحياته: يبيع آه، يشوف الربح لأ، يمسح فاتورة لأ …',
+    'الحضور بالموقع: من «الحضور والانصراف ← الإعدادات» وانت جوّه المحل حدد الدايرة — والموظف يدوس «وصلت» و«مشيت».',
+    'حط له ميعاد ودقايق سماح وجدول خصومات بالدرجات، ونسب بيع لو حابب.',
+    'آخر الشهر: من «حساب الموظف» تشوف الراتب والسلف والخصومات والحافز، وتوافق على الخصم أو تسامح.',
+  ], 'برّه الدايرة البرنامج مابيسجّلش أى مكان — يعنى مش بيراقب الموظف فى مشاويره.'],
+  ['🏷️', 'الملصقات والطباعة', 'ملصق لكل جهاز وفاتورة مطبوعة', [
+    'وصّل الطابعة الحرارية (USB أو بلوتوث أو على كمبيوتر المحل).',
+    'افتح الجهاز أو الصنف ← «اطبع ملصق» — الاسم والسعر والبطارية والسيريال والباركود بيتملوا لوحدهم.',
+    'الطابعة على الكمبيوتر وانت بالموبايل؟ دوس اطبع من الموبايل وهى تطبع فى المحل.',
+    'الفاتورة بتتطبع على نفس الطابعة بعد البيع، أو تروح للزبون واتساب.',
+  ], 'سعر جهاز اتغيّر بعد ما الملصق اتطبع؟ «حالة الملصقات» تطلعلك الأجهزة دى وتطبعها من جديد بدوسة.'],
+  ['🤝', 'الشركا', 'لو حد داخل معاك بفلوس', [
+    'افتح «الأسهم والشراكة» وضيف الشريك.',
+    'حدد عدد الأسهم وتمن السهم ونسبته — أو خليه شريك فى قسم واحد بس (إكسسوار مثلاً).',
+    'المصاريف بتتوزع على الأقسام لوحدها على قد المبيعات، وتقدر تغيّرها بإيدك.',
+    'كل شريك يشوف كل جهاز اتباع فى قسمه: اتشرى بكام واتباع بكام وحصته — وتبعتله تقريره واتساب.',
+    'السحوبات بتتسجل — مفيش «هو أنا أخدت كام؟».',
+  ], ''],
+  ['🔄', 'أكتر من جهاز والنت والنسخة الاحتياطية', 'موبايل + كمبيوتر + موظفين', [
+    'ادخل بنفس الحساب على الكمبيوتر والتابلت — كلهم نفس الأرقام فى ثانية.',
+    'النت فصل؟ البرنامج بيكمّل شغل، وأول ما النت يرجع الكل يتظبط لوحده.',
+    'التليفون اتسرق أو اتكسر؟ نزّل البرنامج على تليفون جديد وادخل بنفس الحساب — تلاقى محلك زى ما هو.',
+    'تليفون موظف ضاع؟ اقفله من عندك عن بعد.',
+    'كل الأجهزة لازم تبقى على نفس النسخة — لما يظهر التحديث حدّث الكل.',
+  ], 'فيه كمان نسخة احتياطية كل يوم لوحدها.'],
 ];
 
 const FEATURES = [
@@ -389,10 +551,16 @@ function ytId(u) {
 document.getElementById('vids').innerHTML = VIDEOS.map((v) => {
   const id = ytId(v.youtube);
   const frame = id
-    ? `<iframe src="https://www.youtube.com/embed/${id}" title="${esc(v.title)}" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe>`
+    ? `<iframe src="https://www.youtube.com/embed/${id}" title="${esc(v.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe>`
     : `<div class="soon">⏳ قريب</div>`;
   return `<div class="vid"><div class="frame">${frame}</div><div class="t">${esc(v.title)}<small>${esc(v.sub)}</small></div></div>`;
 }).join('');
+
+const strip = (h) => String(h).replace(/<[^>]+>/g, '');
+const glist = document.getElementById('glist');
+glist.innerHTML = GUIDE.map(([ic, t, sub, steps, tip]) => `<details class="gd" data-txt="${esc(norm(t + ' ' + sub + ' ' + strip(steps.join(' ')) + ' ' + strip(tip)))}">
+  <summary><span class="ic">${ic}</span><span>${esc(t)}<small>${esc(sub)}</small></span></summary>
+  <ol>${steps.map((s) => `<li>${s}</li>`).join('')}</ol>${tip ? `<div class="tip">💡 ${tip}</div>` : ''}</details>`).join('');
 
 const fgrid = document.getElementById('fgrid');
 fgrid.innerHTML = FEATURES.map((s, i) => `<div class="card" data-g="${esc(s.g)}" data-i="${i}"><h3><span class="ic">${s.ic}</span>${esc(s.t)}</h3><ul>${
@@ -438,16 +606,25 @@ function apply() {
     if (words.length && ok) d.open = true; else if (!words.length) d.open = false;
   });
   document.getElementById('qempty').style.display = qShown ? 'none' : 'block';
+  let gShown = 0;
+  glist.querySelectorAll('details').forEach((d) => {
+    const ok = hit(d.dataset.txt);
+    d.classList.toggle('hide', !ok); gShown += ok;
+    if (words.length && ok) d.open = true; else if (!words.length) d.open = false;
+  });
+  document.getElementById('gempty').style.display = gShown ? 'none' : 'block';
 }
 qIn.addEventListener('input', apply);
 
-// 📥 آخر نسخة ولينك الكمبيوتر من GitHub (لو مفيش نت للـAPI الزراير بتفضل شغالة على صفحة النسخ)
+// 📥 الزرارين بيحمّلوا على طول من اللينك الثابت (alshabh-pos.apk · alshabh-pos-windows.zip — بيترفعوا مع كل نسخة).
+// الـAPI هنا للنسخة والتاريخ بس — ولو الإصدار ده مافيهوش الـzip بالاسم الثابت، ناخد اسمه بالنسخة.
 fetch('https://api.github.com/repos/zpzz300-rgb/alshabh-releases/releases/latest')
   .then((r) => (r.ok ? r.json() : null))
   .then((rel) => {
     if (!rel) return;
+    const names = (rel.assets || []).map((a) => a.name);
     const win = (rel.assets || []).find((a) => /windows\.zip$/i.test(a.name));
-    if (win) document.getElementById('dl-windows').href = win.browser_download_url;
+    if (win && !names.includes('alshabh-pos-windows.zip')) document.getElementById('dl-windows').href = win.browser_download_url;
     const v = (rel.tag_name || '').replace(/^v/, '');
     const d = rel.published_at ? new Date(rel.published_at).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
     if (v) document.getElementById('ver').textContent = `آخر نسخة: ${v}${d ? ' · نزلت ' + d : ''}`;
