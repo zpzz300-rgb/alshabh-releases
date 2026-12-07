@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الشبح برو — كتالوج البرنامج والتحميل</title>
+<title>الشبح برو — المحل كله فى جيبك · برنامج محاسبة ومخزن لمحلات الموبايلات</title>
 <meta name="description" content="الشبح برو: برنامج محاسبة ومخزن لمحلات الموبايلات — بيع وشرا بالفاتورة، مخزن بالسيريال، خزنة ودرج، ديون وتقسيط، شركا، موظفين وحضور. للموبايل والكمبيوتر.">
 <!-- 🖼️ معاينة اللينك فى الواتساب/فيسبوك: الصورة لازم لينك كامل وحجمها صغير (og.jpg ≈ ١٥٠ ك.ب) -->
 <meta property="og:type" content="website">
@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="الشبح برو">
 <meta property="og:url" content="https://zpzz300-rgb.github.io/alshabh-releases/">
 <meta property="og:title" content="الشبح برو — المحل كله فى جيبك">
-<meta property="og:description" content="برنامج محاسبة ومخزن لمحلات الموبايلات · حمّل للموبايل والكمبيوتر · الشرح خطوة بخطوة وسؤال وجواب بالبلدى">
+<meta property="og:description" content="برنامج محاسبة ومخزن لمحلات الموبايلات · حمّل للموبايل والكمبيوتر · فيديوهات وشرح خطوة بخطوة وسؤال وجواب بالبلدى">
 <meta property="og:image" content="https://zpzz300-rgb.github.io/alshabh-releases/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,615 +19,564 @@
 <meta name="theme-color" content="#070C1C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=Tajawal:wght@400;500;700;800&family=Lalezar&display=swap" rel="stylesheet">
 <style>
-  :root { --ground:#070C1C; --panel:#111C3F; --navy:#14213D; --ink:#F4F7FF; --soft:#9CC0FF; --blue:#3D7BFF;
-    --amber:#FFC53D; --grey:#8C9ABF; --green:#5BE49B; --red:#FF8A8A; --line:rgba(156,192,255,.18); }
+  :root {
+    --night:#070C1C; --night2:#0C1430; --blue:#3D7BFF; --blue2:#6C9BFF; --amber:#FFC53D; --green:#25D366;
+    --bg:#F5F7FC; --card:#fff; --ink:#0E1630; --muted:#5A6788; --line:#E3E8F3; --soft:#EEF3FF;
+    --r:22px; --shadow:0 1px 2px rgba(14,22,48,.04), 0 12px 32px -12px rgba(14,22,48,.18);
+  }
   * { box-sizing:border-box; margin:0; padding:0; }
   html { scroll-behavior:smooth; }
-  body { font-family:Tajawal, 'Segoe UI', Tahoma, sans-serif; color:var(--ink); line-height:1.75; font-size:17px;
-    background:radial-gradient(1200px 700px at 50% -10%, #16245a 0%, #0A1128 45%, var(--ground) 100%) fixed; min-height:100vh; }
-  a { color:var(--soft); }
-  .wrap { max-width:1080px; margin:0 auto; padding:0 18px; }
-  header.hero { text-align:center; padding:46px 18px 26px; }
-  .logo { font-family:Lalezar, Tajawal; font-size:64px; line-height:1.2; color:var(--amber); text-shadow:0 0 30px rgba(255,197,61,.45); }
-  .tag { font-size:22px; font-weight:800; margin-top:4px; }
-  .sub { color:var(--grey); margin-top:6px; }
-  .dl { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:26px; }
-  .btn { display:inline-flex; align-items:center; gap:10px; padding:14px 26px; border-radius:16px; font-weight:800; font-size:18px;
-    text-decoration:none; border:2px solid transparent; transition:transform .15s, box-shadow .15s; }
-  .btn:hover { transform:translateY(-2px); }
-  .btn.a { background:var(--amber); color:#1a1300; box-shadow:0 8px 30px rgba(255,197,61,.35); }
-  .btn.b { background:rgba(61,123,255,.15); color:var(--ink); border-color:var(--blue); }
-  .btn small { display:block; font-weight:500; font-size:13px; opacity:.8; }
-  .ver { color:var(--grey); font-size:14px; margin-top:12px; }
-  nav.chips { position:sticky; top:0; z-index:5; background:rgba(7,12,28,.88); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
-  nav.chips .wrap { display:flex; gap:8px; overflow-x:auto; padding:10px 18px; }
-  nav.chips a { white-space:nowrap; text-decoration:none; color:var(--ink); padding:6px 14px; border-radius:30px; border:1px solid var(--line); font-weight:700; font-size:15px; }
-  nav.chips a:hover { border-color:var(--amber); color:var(--amber); }
-  .search { margin:24px 0 6px; position:relative; }
-  .search input { width:100%; padding:15px 20px; border-radius:16px; border:2px solid var(--line); background:var(--panel); color:var(--ink);
-    font:700 17px Tajawal, sans-serif; outline:none; }
-  .search input:focus { border-color:var(--amber); }
-  .hint { color:var(--grey); font-size:14px; margin-bottom:10px; }
-  section { padding:30px 0 10px; }
-  h2 { font-family:Lalezar, Tajawal; font-weight:400; font-size:38px; color:var(--amber); margin-bottom:6px; }
-  h2 + p { color:var(--grey); margin-bottom:16px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:14px; }
-  .card { background:linear-gradient(180deg, rgba(17,28,63,.95), rgba(13,21,48,.95)); border:1px solid var(--line); border-radius:20px; padding:18px 20px; }
-  .card h3 { font-size:20px; font-weight:900; display:flex; gap:10px; align-items:center; margin-bottom:8px; }
-  .card h3 .ic { font-size:24px; }
-  .card ul { list-style:none; }
-  .card li { padding:7px 0; border-top:1px dashed var(--line); }
-  .card li:first-child { border-top:none; }
-  .card li b { color:var(--ink); }
-  .card li span { color:#C9D6F5; }
-  .new { font-size:12px; font-weight:800; color:#1a1300; background:var(--amber); border-radius:8px; padding:0 6px; margin-inline-start:6px; vertical-align:middle; }
-  .vids { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:14px; }
-  .vid { border-radius:18px; overflow:hidden; border:1px solid var(--line); background:var(--panel); }
-  .vid .frame { position:relative; padding-top:56.25%; background:#0b1020; }
-  .vid iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
-  .vid .soon { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--grey); font-weight:800; font-size:18px; }
-  .vid .t { padding:12px 16px; font-weight:800; }
-  .vid .t small { display:block; color:var(--grey); font-weight:500; }
-  table.keys { width:100%; border-collapse:collapse; background:var(--panel); border-radius:18px; overflow:hidden; border:1px solid var(--line); }
-  table.keys th, table.keys td { padding:11px 14px; text-align:right; border-bottom:1px solid var(--line); }
-  table.keys th { background:var(--navy); color:var(--soft); font-weight:800; }
-  table.keys tr.g td { background:rgba(61,123,255,.12); color:var(--amber); font-weight:900; }
-  kbd { direction:ltr; display:inline-block; font:700 14px Consolas, monospace; background:#0b1020; border:1px solid var(--soft); border-bottom-width:3px;
-    border-radius:7px; padding:1px 8px; color:var(--ink); }
-  .steps { counter-reset:s; display:grid; gap:12px; }
-  .step { position:relative; background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:16px 20px 16px 20px; padding-inline-start:70px; }
-  .step::before { counter-increment:s; content:counter(s); position:absolute; inset-inline-start:18px; top:16px; width:38px; height:38px; border-radius:50%;
-    background:var(--amber); color:#1a1300; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:20px; }
-  .step b { font-size:19px; }
-  details.qa { background:var(--panel); border:1px solid var(--line); border-radius:16px; margin-bottom:10px; overflow:hidden; }
-  details.qa summary { cursor:pointer; padding:14px 18px; font-weight:800; font-size:18px; list-style:none; display:flex; gap:10px; align-items:flex-start; }
-  details.qa summary::-webkit-details-marker { display:none; }
-  details.qa summary::before { content:'؟'; color:var(--amber); font-family:Lalezar, Tajawal; font-size:24px; line-height:1.1; }
-  details.qa[open] summary { color:var(--amber); }
-  details.qa .a { padding:0 18px 16px; color:#D7E2FB; }
-  .cat { color:var(--soft); font-size:13px; font-weight:700; border:1px solid var(--line); border-radius:20px; padding:0 8px; margin-inline-start:auto; white-space:nowrap; }
-  .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
-  .filters button { font:700 14px Tajawal, sans-serif; color:var(--ink); background:transparent; border:1px solid var(--line); border-radius:30px; padding:5px 14px; cursor:pointer; }
-  .filters button.on { background:var(--amber); color:#1a1300; border-color:var(--amber); }
-  .empty { display:none; color:var(--grey); text-align:center; padding:20px; }
-  footer { text-align:center; color:var(--grey); padding:40px 0 60px; font-size:14px; }
-  .hide { display:none !important; }
   html, body { overflow-x:hidden; }
-  .tscroll { overflow-x:auto; border-radius:18px; }
-  td kbd { white-space:nowrap; }
-  /* 📘 الشرح خطوة بخطوة */
-  .gtip { background:rgba(255,197,61,.1); border:1px dashed var(--amber); border-radius:16px; padding:12px 16px; margin-bottom:14px; }
-  details.gd { background:linear-gradient(180deg, rgba(17,28,63,.95), rgba(13,21,48,.95)); border:1px solid var(--line); border-radius:18px; margin-bottom:10px; overflow:hidden; }
-  details.gd summary { cursor:pointer; list-style:none; padding:14px 18px; display:flex; gap:12px; align-items:center; font-weight:900; font-size:19px; }
+  body { font-family:Tajawal, 'Segoe UI', Tahoma, sans-serif; color:var(--ink); background:var(--bg); line-height:1.75; font-size:17px; }
+  h1, h2, h3, .hd { font-family:Alexandria, Tajawal, sans-serif; line-height:1.35; }
+  a { color:inherit; }
+  img { max-width:100%; height:auto; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 20px; }
+  .hide { display:none !important; }
+  bdi, .ltr { direction:ltr; unicode-bidi:isolate; }
+
+  /* ── الشريط اللى فوق ── */
+  .top { position:sticky; top:0; z-index:20; background:rgba(7,12,28,.78); backdrop-filter:saturate(1.4) blur(14px); border-bottom:1px solid rgba(255,255,255,.08); }
+  .top .wrap { display:flex; align-items:center; gap:18px; height:66px; }
+  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff; }
+  .mark { width:38px; height:38px; border-radius:12px; display:grid; place-items:center; font-size:22px;
+    background:linear-gradient(135deg, var(--amber), #FF8A3D); box-shadow:0 6px 18px rgba(255,197,61,.35); }
+  .brand b { font-family:Lalezar, Tajawal; font-weight:400; font-size:28px; color:var(--amber); letter-spacing:0; }
+  .top nav { display:flex; gap:4px; margin-inline-start:12px; }
+  .top nav a { text-decoration:none; color:#C9D5F2; font-weight:700; font-size:15px; padding:8px 12px; border-radius:10px; }
+  .top nav a:hover { color:#fff; background:rgba(255,255,255,.07); }
+  .top .go { margin-inline-start:auto; }
+
+  /* ── الزراير ── */
+  .btn { display:inline-flex; align-items:center; gap:12px; text-decoration:none; font-weight:800; border-radius:16px; padding:13px 22px;
+    border:1.5px solid transparent; transition:transform .18s, box-shadow .18s, background .18s; cursor:pointer; font-family:inherit; font-size:17px; line-height:1.3; }
+  .btn:hover { transform:translateY(-2px); }
+  .btn .ic { font-size:26px; line-height:1; }
+  .btn small { display:block; font-weight:500; font-size:13px; opacity:.78; }
+  .btn.p { background:linear-gradient(135deg, var(--amber), #FFAE2B); color:#1d1400; box-shadow:0 12px 30px -8px rgba(255,180,40,.6); }
+  .btn.g { background:rgba(255,255,255,.07); color:#fff; border-color:rgba(255,255,255,.22); backdrop-filter:blur(6px); }
+  .btn.g:hover { background:rgba(255,255,255,.12); }
+  .btn.w { background:var(--green); color:#04230f; box-shadow:0 12px 30px -10px rgba(37,211,102,.6); }
+  .btn.d { background:var(--ink); color:#fff; }
+  .btn.sm { padding:9px 16px; font-size:15px; border-radius:12px; }
+
+  /* ── الهيرو ── */
+  .hero { position:relative; color:#fff; background:var(--night); overflow:hidden; padding:64px 0 90px; }
+  .hero::before { content:''; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(700px 480px at 85% 10%, rgba(61,123,255,.38), transparent 60%),
+               radial-gradient(620px 460px at 10% 80%, rgba(255,197,61,.16), transparent 60%),
+               radial-gradient(900px 600px at 40% 120%, rgba(108,155,255,.22), transparent 60%); }
+  .hero::after { content:''; position:absolute; inset:0; pointer-events:none; opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size:48px 48px; mask-image:radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%); -webkit-mask-image:radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%); }
+  .hero .wrap { position:relative; z-index:1; display:grid; grid-template-columns:1.02fr 1fr; gap:48px; align-items:center; }
+  .pill { display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:14px; color:#DCE6FF; padding:6px 14px 6px 8px;
+    border-radius:999px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); }
+  .pill i { font-style:normal; background:var(--amber); color:#1d1400; border-radius:999px; padding:0 10px; font-weight:800; font-size:13px; }
+  .hero h1 { font-size:clamp(40px, 6.2vw, 72px); font-weight:900; margin:18px 0 14px; letter-spacing:0; }
+  .grad { background:linear-gradient(90deg, var(--amber), #FF9A3D 50%, #FFD875); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { font-size:19px; color:#BFCBEA; max-width:560px; }
+  .ctas { display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; }
+  .ver { color:#8E9CC4; font-size:14px; margin-top:12px; }
+  .trust { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:22px; color:#CFDAF6; font-weight:700; font-size:15px; }
+  .trust span::before { content:'✓'; color:var(--green); font-weight:900; margin-inline-end:6px; }
+  .wa-line { margin-top:16px; font-size:15px; color:#AFBBDD; }
+  .wa-line a { color:#7CF0A9; font-weight:800; text-decoration:none; }
+
+  .stage { position:relative; padding:10px 0 40px; }
+  .laptop { position:relative; width:100%; transform:perspective(1600px) rotateY(10deg) rotateX(4deg); transform-origin:left center; }
+  .laptop .scr { background:#0A0F22; border-radius:16px 16px 4px 4px; padding:10px; border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 40px 80px -20px rgba(0,0,0,.7), 0 0 0 1px rgba(61,123,255,.25), 0 0 80px rgba(61,123,255,.25); }
+  .laptop .scr img { display:block; width:100%; border-radius:8px; aspect-ratio:16/9.6; object-fit:cover; object-position:top; }
+  .laptop .base { height:16px; margin:0 -5%; border-radius:0 0 20px 20px; background:linear-gradient(#D5DCEC, #8A97B6); box-shadow:0 18px 30px -10px rgba(0,0,0,.6); }
+  .phone { position:absolute; left:-14px; bottom:-6px; width:31%; max-width:200px; padding:7px; border-radius:30px; background:#0A0F22;
+    border:1px solid rgba(255,255,255,.18); box-shadow:0 30px 60px -12px rgba(0,0,0,.75), 0 0 0 3px rgba(255,197,61,.55); transform:rotate(-5deg); }
+  .phone img { display:block; width:100%; border-radius:24px; aspect-ratio:9/18.5; object-fit:cover; object-position:top; }
+  .float { position:absolute; display:flex; align-items:center; gap:10px; background:#fff; color:var(--ink); border-radius:16px; padding:10px 14px;
+    font-weight:800; font-size:14px; box-shadow:0 20px 40px -12px rgba(0,0,0,.45); animation:bob 5s ease-in-out infinite; white-space:nowrap; }
+  .float i { font-style:normal; width:34px; height:34px; border-radius:10px; display:grid; place-items:center; font-size:18px; }
+  .float small { display:block; color:var(--muted); font-weight:600; font-size:12px; }
+  .f1 { top:-6px; right:4%; } .f1 i { background:#E7F9EF; }
+  .f2 { bottom:56px; right:-10px; animation-delay:-2.5s; } .f2 i { background:#FFF4D6; }
+  @keyframes bob { 50% { transform:translateY(-8px); } }
+
+  /* ── شريط الأرقام ── */
+  .stats { margin-top:-44px; position:relative; z-index:2; }
+  .stats .box { display:grid; grid-template-columns:repeat(4, 1fr); background:var(--card); border-radius:var(--r); box-shadow:var(--shadow); border:1px solid var(--line); }
+  .stats .s { padding:22px 18px; text-align:center; border-inline-start:1px solid var(--line); }
+  .stats .s:first-child { border-inline-start:none; }
+  .stats b { display:block; font-family:Alexandria, Tajawal; font-weight:900; font-size:32px; color:var(--blue); line-height:1.3; }
+  .stats span { color:var(--muted); font-weight:700; font-size:15px; }
+
+  /* ── الأقسام العامة ── */
+  section.sec { padding-top:84px; }
+  .head { text-align:center; max-width:760px; margin:0 auto 38px; }
+  .eye { display:inline-block; font-weight:800; font-size:14px; color:var(--blue); background:var(--soft); border-radius:999px; padding:4px 14px; margin-bottom:12px; }
+  .head h2 { font-size:clamp(28px, 4vw, 42px); font-weight:900; }
+  .head p { color:var(--muted); font-size:18px; margin-top:8px; }
+
+  /* المشاكل */
+  .why { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; }
+  .pain { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:22px; box-shadow:var(--shadow); }
+  .pain .q { font-family:Alexandria, Tajawal; font-weight:800; font-size:17px; color:#B4232C; display:flex; gap:8px; }
+  .pain .q::before { content:'✕'; flex:none; width:24px; height:24px; border-radius:50%; background:#FDE8E8; color:#C62828; display:grid; place-items:center; font-size:13px; margin-top:2px; }
+  .pain .a { margin-top:14px; padding-top:14px; border-top:1px dashed var(--line); font-weight:700; display:flex; gap:8px; }
+  .pain .a::before { content:'✓'; flex:none; width:24px; height:24px; border-radius:50%; background:#E3F8EC; color:#13804A; display:grid; place-items:center; font-size:13px; font-weight:900; margin-top:2px; }
+  .pain .a span { color:var(--muted); font-weight:500; display:block; font-size:15px; }
+
+  /* التطبيقات (زى أودو) */
+  .apps { display:grid; grid-template-columns:repeat(6, 1fr); gap:14px; }
+  .app { background:var(--card); border:1.5px solid var(--line); border-radius:20px; padding:18px 10px 14px; text-align:center; cursor:pointer;
+    font-family:inherit; color:var(--ink); transition:transform .18s, box-shadow .18s, border-color .18s; }
+  .app:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
+  .app .ai { width:58px; height:58px; margin:0 auto 10px; border-radius:18px; display:grid; place-items:center; font-size:28px; color:#fff;
+    background:var(--c); box-shadow:0 10px 22px -8px var(--c); }
+  .app b { display:block; font-family:Alexandria, Tajawal; font-weight:800; font-size:15px; line-height:1.4; }
+  .app small { color:var(--muted); font-weight:600; font-size:13px; }
+  .app.on { border-color:var(--c); box-shadow:0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent), var(--shadow); }
+  .panel { margin-top:18px; background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:26px 28px; }
+  .panel h3 { display:flex; align-items:center; gap:12px; font-size:24px; font-weight:900; margin-bottom:16px; }
+  .panel h3 .ai { width:46px; height:46px; border-radius:14px; display:grid; place-items:center; font-size:24px; background:var(--c); }
+  .panel ul { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:10px 28px; }
+  .panel li { display:flex; gap:10px; padding:8px 0; border-bottom:1px dashed var(--line); }
+  .panel li::before { content:'✓'; flex:none; width:22px; height:22px; margin-top:3px; border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:900;
+    color:#fff; background:var(--c); }
+  .panel li b { font-weight:800; }
+  .panel li span { color:var(--muted); display:block; font-size:15px; }
+  .new { font-size:11px; font-weight:800; color:#1d1400; background:var(--amber); border-radius:6px; padding:1px 7px; margin-inline-start:6px; vertical-align:2px; }
+
+  /* الجولة */
+  .tour { display:grid; gap:70px; }
+  .row { display:grid; grid-template-columns:1fr 1.15fr; gap:56px; align-items:center; }
+  .row.flip .txt { order:2; }
+  .row .txt h3 { font-size:clamp(24px, 3vw, 34px); font-weight:900; margin:8px 0 10px; }
+  .row .txt p { color:var(--muted); font-size:18px; }
+  .row .txt ul { list-style:none; margin-top:16px; display:grid; gap:8px; }
+  .row .txt li { display:flex; gap:10px; font-weight:700; }
+  .row .txt li::before { content:'✓'; flex:none; color:var(--blue); font-weight:900; }
+  .browser { border-radius:18px; overflow:hidden; background:#fff; border:1px solid var(--line); box-shadow:0 30px 60px -24px rgba(14,22,48,.35); }
+  .browser .bar { display:flex; gap:6px; padding:11px 14px; background:#F0F3FA; border-bottom:1px solid var(--line); }
+  .browser .bar i { width:11px; height:11px; border-radius:50%; background:#D5DBE8; }
+  .browser .bar i:nth-child(1) { background:#FF6159; } .browser .bar i:nth-child(2) { background:#FFBD2E; } .browser .bar i:nth-child(3) { background:#28C941; }
+  .browser img { display:block; width:100%; }
+  .mshot { display:flex; justify-content:center; padding:20px; border-radius:28px; background:linear-gradient(135deg, #E9F0FF, #FFF6DE); }
+  .mshot .phone { position:static; width:58%; max-width:260px; transform:none; }
+
+  /* الفيديوهات */
+  .dark { background:var(--night); color:#fff; margin-top:84px; padding:84px 0; position:relative; overflow:hidden; }
+  .dark::before { content:''; position:absolute; inset:0; background:radial-gradient(700px 400px at 80% 0%, rgba(61,123,255,.3), transparent 60%), radial-gradient(600px 400px at 0% 100%, rgba(255,197,61,.12), transparent 60%); }
+  .dark .wrap { position:relative; }
+  .dark .head p { color:#AEBBDF; }
+  .dark .eye { background:rgba(255,255,255,.08); color:var(--amber); }
+  .vids { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .vid { border-radius:20px; overflow:hidden; background:#0E1838; border:1px solid rgba(255,255,255,.1); }
+  .vid .fr { position:relative; aspect-ratio:16/9; background:#000 center/cover no-repeat; cursor:pointer; }
+  .vid .fr iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .vid .play { position:absolute; inset:0; display:grid; place-items:center; background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,.45)); transition:background .2s; }
+  .vid .play::before { content:''; width:76px; height:76px; border-radius:50%; background:rgba(255,255,255,.95) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23E11D2A'/%3E%3C/svg%3E") 55% 50%/34px no-repeat;
+    box-shadow:0 10px 30px rgba(0,0,0,.45); transition:transform .2s; }
+  .vid .fr:hover .play::before { transform:scale(1.08); }
+  .vid .dur { position:absolute; bottom:10px; left:10px; background:rgba(0,0,0,.8); color:#fff; font-weight:700; font-size:13px; border-radius:6px; padding:1px 8px; direction:ltr; }
+  .vid .t { padding:14px 18px 16px; }
+  .vid .t b { font-family:Alexandria, Tajawal; font-weight:800; font-size:17px; display:block; }
+  .vid .t small { color:#9FADD3; font-size:14px; }
+
+  /* البداية */
+  .steps { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; counter-reset:s; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:22px; box-shadow:var(--shadow); position:relative; }
+  .step::before { counter-increment:s; content:counter(s); display:grid; place-items:center; width:42px; height:42px; border-radius:14px; margin-bottom:12px;
+    font-family:Alexandria; font-weight:900; font-size:20px; color:#fff; background:linear-gradient(135deg, var(--blue), var(--blue2)); box-shadow:0 10px 20px -8px var(--blue); }
+  .step b { font-family:Alexandria, Tajawal; font-size:18px; font-weight:800; display:block; margin-bottom:4px; }
+  .step p { color:var(--muted); font-size:15.5px; }
+
+  /* الشرح والأسئلة */
+  .search { position:relative; max-width:720px; margin:0 auto 22px; }
+  .search input { width:100%; padding:17px 22px 17px 22px; padding-inline-start:54px; border-radius:18px; border:1.5px solid var(--line); background:#fff;
+    font:700 17px Tajawal, sans-serif; color:var(--ink); outline:none; box-shadow:var(--shadow); }
+  .search input:focus { border-color:var(--blue); box-shadow:0 0 0 4px rgba(61,123,255,.15); }
+  .search::before { content:'🔍'; position:absolute; inset-inline-start:20px; top:50%; transform:translateY(-50%); font-size:18px; }
+  .tip { background:#FFF8E5; border:1px solid #FFE3A3; border-radius:16px; padding:12px 18px; margin-bottom:16px; color:#5B4300; }
+  kbd { direction:ltr; display:inline-block; font:700 13px Consolas, monospace; background:#fff; border:1px solid #C9D2E6; border-bottom-width:3px; border-radius:7px; padding:0 7px; color:var(--ink); white-space:nowrap; }
+  .gcols { display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start; }
+  details.gd { background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:0 1px 2px rgba(14,22,48,.04); }
+  details.gd summary { cursor:pointer; list-style:none; padding:15px 18px; display:flex; gap:12px; align-items:center; font-family:Alexandria, Tajawal; font-weight:800; font-size:17px; }
   details.gd summary::-webkit-details-marker { display:none; }
-  details.gd summary .ic { font-size:26px; }
-  details.gd summary small { display:block; color:var(--grey); font-weight:500; font-size:14px; }
-  details.gd summary::after { content:'＋'; margin-inline-start:auto; color:var(--amber); font-size:22px; }
-  details.gd[open] summary::after { content:'－'; }
-  details.gd[open] summary { border-bottom:1px solid var(--line); }
-  details.gd ol { list-style:none; counter-reset:g; padding:10px 18px 4px; }
-  details.gd ol li { counter-increment:g; position:relative; padding:8px 0; padding-inline-start:44px; border-top:1px dashed var(--line); color:#D7E2FB; }
-  details.gd ol li:first-child { border-top:none; }
-  details.gd ol li::before { content:counter(g); position:absolute; inset-inline-start:0; top:8px; width:30px; height:30px; border-radius:50%;
-    background:var(--blue); color:#fff; font-weight:900; display:flex; align-items:center; justify-content:center; font-size:15px; }
-  details.gd ol li b { color:var(--ink); }
-  details.gd .tip { margin:6px 18px 16px; padding:10px 14px; border-radius:12px; background:rgba(91,228,155,.1); border:1px solid rgba(91,228,155,.35); color:#CFF7E1; }
-  /* 📞 التواصل */
-  .contact { display:flex; gap:16px; align-items:center; flex-wrap:wrap; background:linear-gradient(135deg, rgba(37,211,102,.16), rgba(17,28,63,.95));
-    border:1px solid rgba(37,211,102,.45); border-radius:20px; padding:18px 20px; }
-  .contact .who { font-size:22px; font-weight:900; }
-  .contact .num { direction:ltr; display:inline-block; font:800 20px Tajawal, sans-serif; color:var(--green); }
-  .btn.w { background:#25D366; color:#062b14; box-shadow:0 8px 26px rgba(37,211,102,.35); }
-  .fab { position:fixed; inset-inline-start:16px; bottom:16px; z-index:9; width:60px; height:60px; border-radius:50%; background:#25D366; display:flex;
-    align-items:center; justify-content:center; box-shadow:0 8px 26px rgba(0,0,0,.45); text-decoration:none; font-size:30px; }
-  @media (max-width:560px) { .logo { font-size:50px; } h2 { font-size:32px; } .btn { width:100%; justify-content:center; }
-    .grid, .vids { grid-template-columns:1fr; } table.keys th, table.keys td { padding:9px 8px; font-size:15px; } kbd { font-size:12px; padding:1px 5px; } }
+  details.gd summary .ic { width:44px; height:44px; flex:none; border-radius:13px; display:grid; place-items:center; font-size:22px; background:var(--soft); }
+  details.gd summary small { display:block; color:var(--muted); font-family:Tajawal; font-weight:500; font-size:14px; }
+  details.gd summary::after { content:'+'; margin-inline-start:auto; width:30px; height:30px; flex:none; border-radius:50%; display:grid; place-items:center; background:var(--soft); color:var(--blue); font-weight:900; font-size:20px; }
+  details.gd[open] summary::after { content:'−'; background:var(--blue); color:#fff; }
+  details.gd[open] { border-color:#C8D6F8; box-shadow:var(--shadow); }
+  details.gd ol { list-style:none; counter-reset:g; padding:4px 18px 6px; border-top:1px solid var(--line); }
+  details.gd ol li { counter-increment:g; position:relative; padding:9px 0; padding-inline-start:40px; border-bottom:1px dashed var(--line); color:#33405F; font-size:16px; }
+  details.gd ol li:last-child { border-bottom:none; }
+  details.gd ol li::before { content:counter(g); position:absolute; inset-inline-start:0; top:10px; width:27px; height:27px; border-radius:50%; background:var(--ink); color:#fff;
+    font-weight:800; font-size:13px; display:grid; place-items:center; }
+  details.gd .gtip { margin:4px 18px 16px; padding:10px 14px; border-radius:12px; background:#E9F9F0; border:1px solid #BFEBD2; color:#165C38; font-size:15px; }
+  .empty { display:none; color:var(--muted); text-align:center; padding:20px; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:16px; }
+  .filters button { font:700 14px Tajawal, sans-serif; color:var(--ink); background:#fff; border:1.5px solid var(--line); border-radius:999px; padding:6px 16px; cursor:pointer; }
+  .filters button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .faq { max-width:880px; margin:0 auto; }
+  details.qa { background:var(--card); border:1px solid var(--line); border-radius:16px; margin-bottom:10px; }
+  details.qa summary { cursor:pointer; list-style:none; padding:15px 20px; display:flex; gap:12px; align-items:center; font-weight:800; font-size:17px; }
+  details.qa summary::-webkit-details-marker { display:none; }
+  details.qa summary::after { content:'+'; margin-inline-start:auto; width:28px; height:28px; flex:none; border-radius:50%; display:grid; place-items:center;
+    background:var(--soft); color:var(--blue); font-weight:900; font-size:18px; }
+  details.qa[open] summary::after { content:'−'; background:var(--blue); color:#fff; }
+  #qlist:not(.all) details.qa.more { display:none; }
+  .moreq { display:block; margin:14px auto 0; font:800 16px Tajawal, sans-serif; color:var(--blue); background:#fff; border:1.5px solid #C8D6F8; border-radius:999px;
+    padding:10px 26px; cursor:pointer; }
+  details.qa .cat { color:var(--blue); background:var(--soft); font-size:12px; font-weight:800; border-radius:999px; padding:1px 10px; white-space:nowrap; flex:none; }
+  details.qa .a { padding:0 20px 16px; color:#3D4A6B; }
+  details.keys { max-width:880px; margin:22px auto 0; background:var(--card); border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+  details.keys summary { cursor:pointer; list-style:none; padding:16px 20px; font-family:Alexandria, Tajawal; font-weight:800; font-size:17px; display:flex; align-items:center; gap:10px; }
+  details.keys summary::-webkit-details-marker { display:none; }
+  details.keys summary::after { content:'+'; margin-inline-start:auto; color:var(--blue); font-weight:900; font-size:22px; }
+  details.keys[open] summary::after { content:'−'; }
+  table.kt { width:100%; border-collapse:collapse; }
+  table.kt td { padding:10px 20px; border-top:1px solid var(--line); }
+  table.kt tr.g td { background:var(--soft); color:var(--blue); font-weight:900; }
+
+  /* التحميل */
+  .cta { background:linear-gradient(135deg, #0B1636, #12245C 55%, #1B3A8A); color:#fff; border-radius:32px; padding:48px; display:grid; grid-template-columns:1.3fr .7fr; gap:36px;
+    align-items:center; position:relative; overflow:hidden; box-shadow:0 40px 80px -30px rgba(14,22,48,.55); }
+  .cta::before { content:''; position:absolute; width:520px; height:520px; border-radius:50%; left:-160px; top:-200px; background:radial-gradient(circle, rgba(255,197,61,.25), transparent 65%); }
+  .cta > * { position:relative; }
+  .cta h2 { font-size:clamp(28px, 4vw, 44px); font-weight:900; }
+  .cta p { color:#C2CEEE; font-size:18px; margin-top:6px; }
+  .qr { background:#fff; color:var(--ink); border-radius:24px; padding:18px; text-align:center; max-width:250px; margin-inline-start:auto; box-shadow:0 0 0 6px rgba(255,197,61,.6); }
+  .qr img { width:100%; image-rendering:pixelated; display:block; }
+  .qr b { font-family:Alexandria, Tajawal; font-weight:800; display:block; margin-top:6px; }
+  .qr small { color:var(--muted); }
+  .contact { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:22px; padding-top:22px; border-top:1px solid rgba(255,255,255,.14); }
+  .contact .who { font-weight:800; font-size:18px; }
+  .contact .num { direction:ltr; display:inline-block; color:#7CF0A9; font-weight:800; }
+
+  footer { text-align:center; color:var(--muted); padding:56px 0 70px; font-size:15px; }
+  footer .brand { justify-content:center; margin-bottom:10px; }
+  .fab { position:fixed; inset-inline-start:18px; bottom:18px; z-index:30; width:60px; height:60px; border-radius:50%; background:var(--green); display:grid; place-items:center;
+    box-shadow:0 12px 30px -6px rgba(0,0,0,.4); text-decoration:none; }
+  .fab svg { width:32px; height:32px; }
+
+  /* ظهور بالراحة وانت نازل */
+  .js .rv { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+  .js .rv.in { opacity:1; transform:none; }
+  @media (prefers-reduced-motion:reduce) { .js .rv { opacity:1; transform:none; transition:none; } .float { animation:none; } html { scroll-behavior:auto; } }
+
+  @media (max-width:1020px) {
+    .top nav { display:none; }
+    .hero .wrap { grid-template-columns:1fr; gap:30px; }
+    .hero { padding-top:44px; text-align:center; }
+    .lead { margin:0 auto; } .ctas, .trust { justify-content:center; }
+    .laptop { transform:none; }
+    .apps { grid-template-columns:repeat(4, 1fr); }
+    .why { grid-template-columns:1fr 1fr; }
+    .row, .row.flip { grid-template-columns:1fr; gap:24px; } .row.flip .txt { order:0; }
+    .steps { grid-template-columns:1fr 1fr; }
+    .cta { grid-template-columns:1fr; text-align:center; padding:36px 24px; } .cta .ctas, .contact { justify-content:center; } .qr { margin:0 auto; }
+  }
+  @media (max-width:640px) {
+    body { font-size:16px; }
+    .top .wrap { height:60px; } .brand b { font-size:24px; }
+    .top .go small { display:none; }
+    .btn { width:100%; justify-content:center; }
+    .top .go { width:auto; }
+    .stats .box { grid-template-columns:1fr 1fr; } .stats .s:nth-child(3) { border-inline-start:none; } .stats .s:nth-child(n+3) { border-top:1px solid var(--line); }
+    .stats b { font-size:26px; }
+    .apps { grid-template-columns:repeat(3, 1fr); gap:10px; } .app { padding:14px 6px 10px; } .app .ai { width:50px; height:50px; font-size:24px; } .app b { font-size:13.5px; }
+    .panel { padding:20px 18px; } .panel ul { grid-template-columns:1fr; }
+    .why, .vids, .steps, .gcols { grid-template-columns:1fr; }
+    section.sec { padding-top:64px; } .head p { font-size:16.5px; } .dark { margin-top:64px; padding:64px 0; }
+    .f2 { display:none; } .float { font-size:12px; padding:8px 10px; } .float i { width:28px; height:28px; }
+    table.kt td { padding:9px 12px; font-size:15px; }
+  }
 </style>
 </head>
 <body>
-<header class="hero wrap">
-  <div class="logo">الشبح برو</div>
-  <div class="tag">المحل كله فى جيبك</div>
-  <div class="sub">برنامج محاسبة ومخزن لمحلات الموبايلات — نفس البرنامج على الموبايل والكمبيوتر، وكله بالعربى.</div>
-  <div class="dl">
-    <a class="btn a" id="dl-android" href="https://github.com/zpzz300-rgb/alshabh-releases/releases/latest/download/alshabh-pos.apk">📱 حمّل للموبايل <small>أندرويد</small></a>
-    <a class="btn b" id="dl-windows" href="https://github.com/zpzz300-rgb/alshabh-releases/releases/latest/download/alshabh-pos-windows.zip">💻 حمّل للكمبيوتر <small>ويندوز</small></a>
-    <a class="btn w" href="https://wa.me/201001005891?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%B4%D8%A8%D8%AD%20%D8%A8%D8%B1%D9%88" target="_blank" rel="noopener">💬 كلّمنا واتساب <small>أبو عمر</small></a>
+<script>document.documentElement.classList.add('js');</script>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><span class="mark">👻</span><b>الشبح برو</b></a>
+  <nav>
+    <a href="#apps">المميزات</a>
+    <a href="#tour">جولة</a>
+    <a href="#videos">الفيديوهات</a>
+    <a href="#start">تبدأ إزاى</a>
+    <a href="#guide">الشرح</a>
+    <a href="#faq">سؤال وجواب</a>
+  </nav>
+  <a class="btn p sm go" href="#download">⬇️ حمّل البرنامج</a>
+</div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill"><i>جديد</i> برنامج محلات الموبايلات · موبايل + كمبيوتر</span>
+      <h1>المحل كله<br><span class="grad">فى جيبك</span></h1>
+      <p class="lead">برنامج محاسبة ومخزن معمول مخصوص لمحلات الموبايلات: بيع وشرا بالفاتورة، مخزن بالسيريال، خزنة ودرج، عملا وديون، شركا وموظفين. على الموبايل والكمبيوتر بنفس الحساب، وكله بالعربى.</p>
+      <div class="ctas">
+        <a class="btn p dl-android" href="https://github.com/zpzz300-rgb/alshabh-releases/releases/latest/download/alshabh-pos.apk"><span class="ic">📱</span><span>حمّل للموبايل<small class="sz-a">أندرويد</small></span></a>
+        <a class="btn g dl-windows" href="https://github.com/zpzz300-rgb/alshabh-releases/releases/latest/download/alshabh-pos-windows.zip"><span class="ic">💻</span><span>حمّل للكمبيوتر<small class="sz-w">ويندوز</small></span></a>
+      </div>
+      <div class="ver">الزرار بيحمّل آخر نسخة على طول، من غير أى صفحات تانية</div>
+      <div class="trust"><span>حساب واحد لكل أجهزتك</span><span>شغّال والنت فاصل</span><span>محلك على السحابة</span><span>عربى ١٠٠٪</span></div>
+      <div class="wa-line">عندك سؤال؟ <a class="wa" href="#" target="_blank" rel="noopener">كلّم أبو عمر واتساب ←</a></div>
+    </div>
+    <div class="stage">
+      <div class="laptop">
+        <div class="scr"><img src="img/pc_sale.webp" alt="شاشة فاتورة البيع على الكمبيوتر" width="1280" height="660" fetchpriority="high"></div>
+        <div class="base"></div>
+      </div>
+      <div class="phone"><img src="img/m_sale.webp" alt="فاتورة البيع على الموبايل" width="520" height="1270"></div>
+      <div class="float f1"><i>✅</i><span>التوزيع مظبوط<small>كاش + انستا + آجل</small></span></div>
+      <div class="float f2"><i>📈</i><span>صافى الربح<small>سطر سطر · كل قسم لوحده</small></span></div>
+    </div>
   </div>
-  <div class="ver" id="ver">الزرار بيحمّل آخر نسخة على طول — من غير أى صفحات</div>
-</header>
+</section>
 
-<nav class="chips"><div class="wrap">
-  <a href="#videos">🎬 الفيديوهات</a>
-  <a href="#start">🚀 تبدأ إزاى</a>
-  <a href="#guide">📘 الشرح خطوة بخطوة</a>
-  <a href="#features">⭐ المميزات</a>
-  <a href="#keys">⌨️ اختصارات الكمبيوتر</a>
-  <a href="#faq">❓ سؤال وجواب</a>
-  <a href="#contact">💬 كلّمنا</a>
-</div></nav>
+<div class="stats wrap"><div class="box rv">
+  <div class="s"><b id="st-f">+٩٠</b><span>ميزة جوّه البرنامج</span></div>
+  <div class="s"><b id="st-g">١٣</b><span>شرح خطوة بخطوة</span></div>
+  <div class="s"><b id="st-v">٤</b><span>فيديوهات شرح</span></div>
+  <div class="s"><b>٢</b><span>موبايل + كمبيوتر</span></div>
+</div></div>
 
-<main class="wrap">
-  <div class="search">
-    <input id="q" type="search" placeholder="🔍 دوّر على أى حاجة: «سيريال» · «شريك» · «الدرج» · «واتساب» …" autocomplete="off">
-  </div>
-  <div class="hint">اكتب كلمة والمميزات والأسئلة اللى فيها بس هى اللى هتفضل ظاهرة.</div>
-
-  <section id="videos">
-    <h2>🎬 الفيديوهات</h2>
-    <p>اتفرج على الشرح الأول — كريم وسيد هيفهموك البرنامج فى دقايق.</p>
-    <div class="vids" id="vids"></div>
-  </section>
-
-  <section id="start">
-    <h2>🚀 تبدأ إزاى</h2>
-    <p>من التحميل لحد أول فاتورة — ٦ خطوات.</p>
-    <div class="steps">
-      <div class="step"><b>نزّل البرنامج.</b><br>على الموبايل: دوس «حمّل للموبايل» فوق، وافتح الملف. لو التليفون سألك «تسمح بالتثبيت من المصدر ده؟» قوله «سماح».
-        على الكمبيوتر: دوس «حمّل للكمبيوتر»، فك الملف المضغوط، وشغّل <b>alshabh_pos.exe</b>.</div>
-      <div class="step"><b>اعمل حسابك.</b><br>«إنشاء حساب جديد» بإيميلك وكلمة سر، أو «الدخول بحساب Google». نفس الحساب ده هتدخل بيه من أى موبايل أو كمبيوتر.</div>
-      <div class="step"><b>جرّب على محل وهمى الأول (لو حابب).</b><br>من شاشة الدخول: «جرّب البرنامج على محل وهمى» — بضاعة وعملاء وفواتير جاهزين تلعب فيهم براحتك، فى ملف لوحده مايتخلطش بشغلك.</div>
-      <div class="step"><b>دخّل البضاعة.</b><br>«بضاعة أول المدة»، أو انسخ الأصناف من إكسل أو رسالة واتساب والصقها مرة واحدة. والبضاعة الجديدة بفاتورة شرا. (الشرح بالتفصيل تحت ⬇️)</div>
-      <div class="step"><b>ضيف الموظفين.</b><br>من «الموظفين» تديله كود الربط، ينزّل البرنامج على تليفونه ويدخل بيه، وانت تختار يعمل إيه ومايعملش إيه.</div>
-      <div class="step"><b>ابدأ البيع.</b><br>«بيع سريع»: دوّر على الصنف أو امسح الباركود، واقبض كاش أو انستا أو آجل. والفاتورة تتطبع أو تروح للزبون واتساب.</div>
+<main>
+  <section class="sec wrap" id="why">
+    <div class="head rv"><span class="eye">ليه الشبح برو؟</span><h2>مشاكل كل محل.. وحلّها جاهز</h2><p>اللى بيوجع صاحب المحل كل يوم، والبرنامج بيعمل فيه إيه.</p></div>
+    <div class="why">
+      <div class="pain rv"><div class="q">الدرج ناقص ومش عارف راح فين؟</div><div class="a"><div>كل جنيه باسم اللى عمله<span>وعدّ الدرج آخر اليوم يقولك زاد ولا نقص وليه.</span></div></div></div>
+      <div class="pain rv"><div class="q">الكشكول بيقول كسبان والفلوس مش موجودة؟</div><div class="a"><div>حكاية رأس المال<span>كان معاك كام وبقى كام، والناقص راح فين.</span></div></div></div>
+      <div class="pain rv"><div class="q">الموظف بيدّى خصم ويبيع بخسارة؟</div><div class="a"><div>أقل سعر بيع محمى<span>وصلاحيات: يبيع آه، يشوف الربح لأ.</span></div></div></div>
+      <div class="pain rv"><div class="q">التليفون اتسرق والحسابات راحت؟</div><div class="a"><div>محلك على السحابة<span>تليفون جديد، ادخل بحسابك تلاقى كل حاجة.</span></div></div></div>
     </div>
   </section>
 
-  <section id="guide">
-    <h2>📘 الشرح خطوة بخطوة</h2>
-    <p>كل شغلانة فى المحل: بتتعمل إزاى، من أنهى زرار، بالترتيب. دوس على أى موضوع يفتح.</p>
-    <div class="gtip">💡 <b>مش لاقى شاشة؟</b> على الموبايل دوس علامة البحث 🔍 اللى فوق واكتب اسمها، وعلى الكمبيوتر دوس <kbd>Ctrl</kbd> + <kbd>K</kbd> واكتب — البرنامج يوديك عليها على طول.</div>
-    <div id="glist"></div>
-    <div class="empty" id="gempty">مفيش شرح بالكلمة دى — جرّب كلمة تانية.</div>
+  <section class="sec wrap" id="apps">
+    <div class="head rv"><span class="eye">المميزات</span><h2>كل اللى المحل محتاجه.. فى برنامج واحد</h2><p>دوس على أى قسم وشوف بيعمل إيه بالظبط.</p></div>
+    <div class="apps rv" id="apps-grid"></div>
+    <div class="panel rv" id="app-panel"></div>
   </section>
 
-  <section id="features">
-    <h2>⭐ كل المميزات</h2>
-    <p>متقسمة زى أقسام المحل. دوس على أى قسم من فوق عشان تشوفه لوحده.</p>
-    <div class="filters" id="ffilters"></div>
-    <div class="grid" id="fgrid"></div>
-    <div class="empty" id="fempty">مفيش ميزة بالكلمة دى — جرّب كلمة تانية.</div>
-  </section>
-
-  <section id="keys">
-    <h2>⌨️ اختصارات الكمبيوتر</h2>
-    <p>إيدك على الكيبورد؟ مش محتاج الماوس. وجوّه البرنامج دوس <kbd>F1</kbd> يطلعلك الجدول ده.</p>
-    <div class="tscroll"><table class="keys" id="ktable"><thead><tr><th>الزرار</th><th>بيعمل إيه</th></tr></thead><tbody></tbody></table></div>
-  </section>
-
-  <section id="faq">
-    <h2>❓ سؤال وجواب</h2>
-    <p>كل اللى بيتسأل عن البرنامج، بالبلدى.</p>
-    <div class="filters" id="qfilters"></div>
-    <div id="qlist"></div>
-    <div class="empty" id="qempty">مفيش سؤال بالكلمة دى — جرّب كلمة تانية، أو كلّمنا واتساب على طول ⬇️</div>
-  </section>
-
-  <section id="contact">
-    <h2>💬 كلّمنا</h2>
-    <p>عايز تشترك، أو عندك سؤال مش لاقيه هنا؟</p>
-    <div class="contact">
-      <div>
-        <div class="who">أبو عمر</div>
-        <div>واتساب: <span class="num">0100 100 5891</span></div>
+  <section class="sec wrap" id="tour">
+    <div class="head rv"><span class="eye">جولة فى البرنامج</span><h2>شوف بعينك</h2><p>لقطات حقيقية من البرنامج على الموبايل والكمبيوتر.</p></div>
+    <div class="tour">
+      <div class="row rv">
+        <div class="txt"><span class="eye">📦 المخزن</span><h3>كل جهاز بكارته وسيرياله</h3>
+          <p>جديد ومستعمل وأيكلود وإكسسوار، وكل جهاز بالبطارية والمساحة واللون. وبتدوّر بالعربى أو الإنجليزى.</p>
+          <ul><li>«١٣ برو ماكس» يطلعلك iPhone 13 Pro Max</li><li>لصق البضاعة من إكسل أو الواتساب مرة واحدة</li><li>جرد بالمسح أو بالغياب، وأى فرق بسبب</li></ul></div>
+        <div class="mshot"><div class="phone"><img src="img/m_stock.webp" alt="المخزن على الموبايل" loading="lazy" width="520" height="1270"></div></div>
       </div>
-      <a class="btn w" style="margin-inline-start:auto" href="https://wa.me/201001005891?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%B4%D8%A8%D8%AD%20%D8%A8%D8%B1%D9%88" target="_blank" rel="noopener">💬 ابعت رسالة واتساب</a>
+      <div class="row flip rv">
+        <div class="txt"><span class="eye">📈 الفلوس</span><h3>كسبت كام؟ وراح فين؟</h3>
+          <p>«حكاية رأس المال» بتقولك المحل كان يسوى كام وبقى كام: البضاعة على الرف، والفلوس فى الدرج، والفلوس اللى برّه عند الناس.</p>
+          <ul><li>صافى الربح بيتفك سطر سطر</li><li>ربح ورأس مال كل قسم شهر بشهر</li><li>توقع السيولة: الخزنة هتكفى الأسبوع الجاى؟</li></ul></div>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="img/pc_cap.webp" alt="حكاية رأس المال" loading="lazy" width="1280" height="660"></div>
+      </div>
+      <div class="row rv">
+        <div class="txt"><span class="eye">🤝 الشركا</span><h3>شركا بالأسهم.. من غير خناق</h3>
+          <p>انت تحدد عدد الأسهم وتمن السهم ونسبة كل واحد، أو شريك فى قسم واحد بس. والمصاريف بتتوزع لوحدها.</p>
+          <ul><li>الشريك يشوف كل جهاز اتباع فى قسمه وحصته</li><li>تقريره يتبعت واتساب</li><li>السحوبات متسجلة: مفيش «هو أنا أخدت كام؟»</li></ul></div>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="img/pc_partners.webp" alt="الأسهم والشراكة" loading="lazy" width="1280" height="360"></div>
+      </div>
+      <div class="row flip rv">
+        <div class="txt"><span class="eye">👷 الموظفين</span><h3>الحضور بالموقع.. والحساب لوحده</h3>
+          <p>تحدد دايرة حوالين المحل، والموظف يدوس «وصلت» و«مشيت» وهو جوّاها بس. والغرامات والنسب بتتحسب، وانت اللى توافق آخر الشهر.</p>
+          <ul><li>كشف الموقع المزيف</li><li>غرامات بالدرجات، ونسب على البيع</li><li>برّه الدايرة مابيتسجلش أى مكان</li></ul></div>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img src="img/pc_attend.webp" alt="الحضور والانصراف" loading="lazy" width="1280" height="660"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark" id="videos">
+    <div class="wrap">
+      <div class="head rv"><span class="eye">🎬 الفيديوهات</span><h2>اتفرج واتعلم فى دقايق</h2><p>كريم وسيد هيفهموك البرنامج من غير ما تقرا حرف.</p></div>
+      <div class="vids" id="vids"></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="start">
+    <div class="head rv"><span class="eye">🚀 تبدأ إزاى</span><h2>من التحميل لأول فاتورة.. ٦ خطوات</h2></div>
+    <div class="steps">
+      <div class="step rv"><b>نزّل البرنامج</b><p>على الموبايل دوس «حمّل للموبايل» وافتح الملف، ولو سألك «تسمح بالتثبيت؟» قوله «سماح». وعلى الكمبيوتر فك الملف وشغّل <bdi>alshabh_pos.exe</bdi>.</p></div>
+      <div class="step rv"><b>اعمل حسابك</b><p>«إنشاء حساب جديد» بإيميلك، أو «الدخول بحساب Google». نفس الحساب تدخل بيه من أى جهاز.</p></div>
+      <div class="step rv"><b>جرّب على محل وهمى</b><p>لو حابب: بضاعة وعملاء وفواتير جاهزين تلعب فيهم، فى ملف لوحده مايتخلطش بشغلك.</p></div>
+      <div class="step rv"><b>دخّل البضاعة</b><p>«بضاعة أول المدة»، أو الصق الأصناف من إكسل أو الواتساب مرة واحدة. والجديد بفاتورة شرا.</p></div>
+      <div class="step rv"><b>ضيف الموظفين</b><p>كل موظف ياخد كود ربط وينزّل البرنامج على تليفونه، وانت تختار يعمل إيه ومايعملش إيه.</p></div>
+      <div class="step rv"><b>ابدأ البيع</b><p>«بيع سريع»: دوّر أو امسح الباركود، واقبض كاش أو انستا أو آجل. والفاتورة تتطبع أو تروح واتساب.</p></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="guide">
+    <div class="head rv"><span class="eye">📘 الشرح خطوة بخطوة</span><h2>كل شغلانة فى المحل.. بالترتيب</h2><p>دوس على أى موضوع يفتح، أو اكتب اللى بتدوّر عليه.</p></div>
+    <div class="search"><input id="q" type="search" placeholder="دوّر: «سيريال» · «شريك» · «الدرج» · «واتساب» …" autocomplete="off"></div>
+    <div class="tip">💡 <b>مش لاقى شاشة جوّه البرنامج؟</b> على الموبايل دوس علامة البحث 🔍 اللى فوق واكتب اسمها، وعلى الكمبيوتر دوس <kbd>Ctrl</kbd> + <kbd>K</kbd> واكتب.</div>
+    <div class="gcols" id="glist"></div>
+    <div class="empty" id="gempty">مفيش شرح بالكلمة دى، جرّب كلمة تانية.</div>
+    <details class="keys"><summary>⌨️ اختصارات الكمبيوتر — إيدك على الكيبورد من غير ماوس</summary><table class="kt" id="ktable"><tbody></tbody></table></details>
+  </section>
+
+  <section class="sec wrap" id="faq">
+    <div class="head rv"><span class="eye">❓ سؤال وجواب</span><h2>كل اللى بيتسأل.. بالبلدى</h2></div>
+    <div class="faq">
+      <div class="filters" id="qfilters"></div>
+      <div id="qlist"></div>
+      <button type="button" class="moreq" id="moreq"></button>
+      <div class="empty" id="qempty">مفيش سؤال بالكلمة دى. جرّب كلمة تانية، أو كلّمنا واتساب على طول.</div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="download">
+    <div class="cta rv">
+      <div>
+        <h2>جاهز تبدأ؟</h2>
+        <p>حمّل البرنامج دلوقتى على موبايلك وكمبيوترك، ونفس الحساب يشتغل على الاتنين.</p>
+        <div class="ctas">
+          <a class="btn p dl-android" href="https://github.com/zpzz300-rgb/alshabh-releases/releases/latest/download/alshabh-pos.apk"><span class="ic">📱</span><span>حمّل للموبايل<small class="sz-a">أندرويد</small></span></a>
+          <a class="btn g dl-windows" href="https://github.com/zpzz300-rgb/alshabh-releases/releases/latest/download/alshabh-pos-windows.zip"><span class="ic">💻</span><span>حمّل للكمبيوتر<small class="sz-w">ويندوز</small></span></a>
+        </div>
+        <div class="contact">
+          <div><div class="who">💬 للاشتراك والاستفسار: أبو عمر</div><div>واتساب: <span class="num">0100 100 5891</span></div></div>
+          <a class="btn w sm wa" href="#" target="_blank" rel="noopener">ابعت رسالة واتساب</a>
+        </div>
+      </div>
+      <div class="qr"><img src="img/qr.png" alt="باركود صفحة التحميل" width="240" height="240"><b>صوّر وحمّل</b><small>وجّه كاميرا الموبايل على الباركود</small></div>
     </div>
   </section>
 </main>
 
-<a class="fab" href="https://wa.me/201001005891?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%B4%D8%A8%D8%AD%20%D8%A8%D8%B1%D9%88" target="_blank" rel="noopener" aria-label="واتساب أبو عمر">💬</a>
-
 <footer class="wrap">
-  الشبح برو — برنامج محاسبة ومخزن لمحلات الموبايلات · أندرويد وويندوز<br>
-  للاشتراك والاستفسار: أبو عمر · واتساب <span style="direction:ltr;display:inline-block">0100 100 5891</span><br>
+  <div class="brand"><span class="mark">👻</span><b>الشبح برو</b></div>
+  برنامج محاسبة ومخزن لمحلات الموبايلات · أندرويد وويندوز<br>
+  للاشتراك والاستفسار: أبو عمر · واتساب <span class="ltr" style="display:inline-block">0100 100 5891</span><br>
   ولو انت مشترك: من جوّه البرنامج ← «الدعم والاشتراك» ← «الدعم والشكاوى»، والرد بيوصلك فى نفس الشاشة.
 </footer>
 
+<a class="fab wa" href="#" target="_blank" rel="noopener" aria-label="واتساب أبو عمر"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.1l-1 1.3c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5 0-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5l-.5-.3z"/></svg></a>
+
+<script src="data.js"></script>
 <script>
-// 🎬 الفيديوهات — حط لينك يوتيوب فى youtube (أى شكل: watch?v= أو youtu.be أو shorts) والصفحة تعرضه لوحدها.
+// 💬 واتساب أبو عمر — نفس الرسالة فى كل الزراير
+const WA = 'https://wa.me/201001005891?text=' + encodeURIComponent('السلام عليكم، عايز أسأل عن برنامج الشبح برو');
+document.querySelectorAll('a.wa').forEach((a) => { a.href = WA; });
+
+// 🎬 الفيديوهات — زوّد هنا أى فيديو جديد (id = اللى بعد youtu.be/)
 const VIDEOS = [
-  { title: 'الشبح برو — الجزء الأول', sub: 'البيع والشرا، المخزن بالسيريال، الخزنة والدرج، الموظفين، والمساعد الذكى', youtube: 'https://youtu.be/r1ICqDWghAg' },
-  { title: 'الشبح برو — الجزء التانى', sub: 'البحث بالعربى، حكاية رأس المال، الشركا، العملا والكشوفات، الحضور بالموقع', youtube: 'https://youtu.be/UXzwIHfEaAs' },
+  { id: 'jqoPV6gRiUc', t: 'الشبح برو فى دقيقة', s: 'المحل كله فى جيبك من غير محاسب', d: '1:08' },
+  { id: 'r1ICqDWghAg', t: 'الجزء الأول — الشرح الكامل', s: 'البيع والشرا، المخزن بالسيريال، الخزنة والدرج، الموظفين، والمساعد الذكى', d: '6:07' },
+  { id: 'UXzwIHfEaAs', t: 'الجزء التانى', s: 'البحث بالعربى، رأس المال، الشركا بالأسهم، كشف حساب واتساب، الحضور بالموقع', d: '3:49' },
+  { id: '6DpiN3KJRJE', t: 'إزاى تدير المحل من موبايلك', s: 'من غير لخبطة كشاكيل: الفلوس والموظفين والجرد', d: '3:28' },
 ];
 
-// 📘 الشرح خطوة بخطوة: [أيقونة، العنوان، سطر تحته، الخطوات، نصيحة]
-const GUIDE = [
-  ['📲', 'تنزيل البرنامج وتسطيبه', 'موبايل أندرويد أو كمبيوتر ويندوز', [
-    '<b>الموبايل:</b> دوس «حمّل للموبايل» فوق — الملف بينزل على طول (حوالى ٧٠ ميجا).',
-    'افتح الملف من الإشعارات أو من «التنزيلات». لو التليفون قال «تطبيق غير معروف» دوس «الإعدادات» وفعّل «السماح من المصدر ده» وارجع دوس «تثبيت».',
-    '<b>الكمبيوتر:</b> دوس «حمّل للكمبيوتر» — بينزل ملف مضغوط.',
-    'كليك يمين على الملف ← «<bdi>Extract All</bdi>» (فك الضغط) فى فولدر، وشغّل <b>alshabh_pos.exe</b>.',
-    'لو الويندوز طلّع شاشة زرقا «<bdi>Windows protected your PC</bdi>» دوس «<bdi>More info</bdi>» وبعدين «<bdi>Run anyway</bdi>».',
-  ], 'بعد كده البرنامج بيحدّث نفسه لوحده لما تنزل نسخة جديدة — مش محتاج تحمّل تانى.'],
-  ['🔑', 'إنشاء حسابك وأول دخول', 'حساب واحد لكل أجهزتك', [
-    'افتح البرنامج ودوس «إنشاء حساب جديد»، واكتب إيميلك وكلمة سر — أو دوس «الدخول بحساب Google» أسرع.',
-    'لو عملت بإيميل: هيوصلك إيميل تأكيد، افتحه ودوس اللينك (بص فى الـSpam لو مالقيتوش).',
-    'ادخل بنفس الإيميل وكلمة السر — ونفس الحساب ده تدخل بيه من الكمبيوتر وأى تليفون تانى، كلهم يبقوا محل واحد.',
-    'من «الدعم والاشتراك ← اشتراكك» تشوف باقتك وفاضل كام يوم، وتطلب التجديد أو تفعّل كود.',
-  ], 'نسيت كلمة السر؟ من شاشة الدخول «نسيت كلمة السر؟» وهيوصلك لينك تغييرها على الإيميل.'],
-  ['📦', 'تضيف أصنافك اللى عندك (بضاعة أول المدة)', 'البضاعة الموجودة فى المحل يوم ما بتبدأ', [
-    'افتح «بضاعة أول المدة» (من المخزن، أو دوّر عليها بالبحث 🔍).',
-    'الأصناف متقسمة قسم وتصنيف (جديد · مستعمل · أيكلود · إكسسوار …). اختار القسم ودوس <b>＋</b>.',
-    'اكتب الاسم، والكمية، وسعر الشرا، وسعر البيع — و<kbd>Enter</kbd> ينقلك للخانة اللى بعدها.',
-    '<b>عندك الأصناف فى إكسل أو رسالة واتساب؟</b> انسخها كلها والصقها — تنزل مرة واحدة من غير كتابة.',
-    'الجهاز اللى ليه سيريال: كل جهاز بكارت لوحده (السيريال والبطارية واللون والمساحة).',
-    'لما تخلص: اقفل أول المدة بكود المالك — كده محدش يقدر يغيّر فيها.',
-  ], 'أول المدة مابتطلّعش فلوس من الدرج ولا بتعمل دين على مورد — دى بس البضاعة اللى عندك أصلاً.'],
-  ['🛒', 'بضاعة جديدة من تاجر (فاتورة شرا)', 'أى حاجة بتشتريها بعد ما بدأت', [
-    'دوس «شراء سريع» من الرئيسية.',
-    'اختار المورد (أو ضيفه جديد).',
-    'دوّر على الصنف لو موجود، أو دوس «جهاز جديد» — وصوّر الكرتونة والذكاء الاصطناعى يقرا الموديل والمساحة والسيريال لوحده.',
-    'اكتب سعر الشرا وسعر البيع.',
-    'الدفع: كاش من الدرج، أو انستا، أو آجل على حساب المورد — أو مقسوم.',
-    'احفظ — المخزن يزيد لوحده، وتقدر تبعت الفاتورة للمورد واتساب.',
-  ], 'زبون جايب جهازه وعايز يبدّل؟ زرار «بدل»: تشترى جهازه وتبيعله الجديد فى عملية واحدة.'],
-  ['🧾', 'البيع', 'من أول ما الزبون يقف لحد الفاتورة', [
-    'دوس «بيع سريع».',
-    'دوّر على الصنف بالاسم (عربى أو إنجليزى)، أو امسح الباركود بالقارئ أو بكاميرا الموبايل.',
-    'لو عندك كذا جهاز بنفس الاسم، البرنامج يسألك «أنهى واحد فى إيدك؟» — بص على آخر ٤ أرقام من السيريال واختار.',
-    'اختار العميل لو هيدفع آجل (أو سيبها «بدون عميل» للكاش).',
-    'الدفع: دفع نقدى، أو انستا، أو دفع آجل — أو قسّمها؛ والبرنامج يقولك «التوزيع مظبوط».',
-    'خصم؟ اكتبه — بس مايعدّيش أقل سعر بيع.',
-    'دوس «حفظ الفاتورة» (على الكمبيوتر <kbd>F9</kbd>) — وتتطبع أو تروح للزبون واتساب.',
-  ], 'على الكمبيوتر: <kbd>F2</kbd> يضيف صنف · <kbd>F4</kbd> المبلغ كله كاش · <kbd>F9</kbd> حفظ.'],
-  ['👥', 'العملا والتحصيل والكشوفات', 'مين عليه فلوس وإزاى تحصّلها', [
-    'افتح «العملاء» ودوس <b>＋</b> لعميل جديد (الاسم والتليفون).',
-    'لما يشترى آجل، الفلوس تتسجل على حسابه لوحدها.',
-    'لما يدفع: «استلام فلوس» ← اختار العميل ← المبلغ ← واكتب ملاحظة (إجبارية — عشان أى حد يراجع يعرف إيه ده).',
-    'كشف حساب: افتح العميل ← ابعتله الكشف على الواتساب رسالة أو ملف، أو اطبعه.',
-    '«أعمار الديون»: العملا بالألوان — الأخضر لسه جديد والأحمر فات عليه ٣ شهور — وتبعت تذكير لكلهم مرة واحدة.',
-    'تقسيط؟ اعمل خطة بالأقساط ومواعيدها، والبرنامج يفكّرك.',
-  ], 'العميل بيقول الحساب غلط؟ كل حركة على حسابه مكتوب جنبها السبب والساعة واللى عملها.'],
-  ['💰', 'الخزنة والدرج كل يوم', 'تعرف كل جنيه فين', [
-    'افتح «الخزينة»: الدرج والانستا والمحافظ — كل جيب برصيده.',
-    'مصروف (كهربا · إيجار · أكل)؟ «صرف مصروف» واختار نوعه.',
-    'تحويل من الدرج للانستا أو العكس: من الخزينة «تحويل».',
-    'آخر اليوم: «عدّ الدرج» — تكتب الفلوس اللى فى إيدك، والبرنامج يقولك زاد ولا نقص وليه.',
-    '«الكشكول» لو عايز تكتب أى حاجة على السريع — بس بيحسب لوحده وارد وصادر وصافى اليوم.',
-  ], 'كل حركة فلوس متسجلة باسم اللى عملها وساعتها — لو الدرج نقص هتعرف من أول نظرة.'],
-  ['📊', 'المتابعة: كسبت كام وفلوسك فين', 'تقارير صاحب المحل', [
-    '«الملخص»: مبيعات ومصاريف وربح النهارده أو أى فترة.',
-    '«الأرباح والخسائر»: دوس على «صافى الربح» يفكلك الرقم سطر سطر — وربح كل قسم لوحده، ومقارنة بالشهر اللى فات.',
-    '«حكاية رأس المال»: كان معاك كام وبقى كام وليه — البضاعة والدرج والفلوس اللى برة عند الناس.',
-    '«لوحة المحل»: المحل يسوى كام، والمفروض يسوى كام، والناقص راح فين.',
-    '«توقع السيولة»: الخزنة هتكفى الأسبوع الجاى ولا لأ.',
-    'المساعد الذكى: اسأله بالكتابة أو بصوتك «كسبت كام النهارده؟» — وكل صبح بيقولك ملخص امبارح.',
-  ], 'زبون جنبك؟ دوسة على أيقونة العين والأرقام كلها تستخبى نجوم.'],
-  ['🔍', 'المراجعة والرقابة', 'تتأكد إن مفيش حاجة غلط ولا حد بيلعب', [
-    'كل فاتورة وكل حركة فلوس عليها اسم اللى عملها والساعة.',
-    '«سلة المحذوفات»: أى حاجة اتمسحت — مين مسحها ومن أنهى تليفون وليه.',
-    '«غرفة التحكم»: بتفحص الحسابات لوحدها وتقولك فين المشكلة قبل ما تكبر.',
-    'الجرد: «جرد بالمسح» (تعدّى بالقارئ على البضاعة) أو «جرد بالغياب» (قسم قسم: موجود ✅ ولا لأ ❌) — وأى فرق يتسجل بسبب.',
-    'عدّ الدرج كل يوم = الفلوس بتتراجع يومياً.',
-    'صلاحيات الموظفين وأقفال الشاشات: كل واحد يشوف ويعمل اللى انت سامح بيه بس.',
-  ], 'العمليات الحساسة (قفل أول المدة · تعديل كميات · مسح) بتحتاج كود المالك.'],
-  ['👷', 'الموظفين والحضور', 'تضيفهم وتحدد يعملوا إيه وتحسبهم', [
-    'افتح «الموظفين» وضيف الموظف — هيطلعلك <b>كود ربط</b>.',
-    'الموظف ينزّل البرنامج على تليفونه ويدخل بالكود — يبقى على نفس المحل.',
-    'اختار صلاحياته: يبيع آه، يشوف الربح لأ، يمسح فاتورة لأ …',
-    'الحضور بالموقع: من «الحضور والانصراف ← الإعدادات» وانت جوّه المحل حدد الدايرة — والموظف يدوس «وصلت» و«مشيت».',
-    'حط له ميعاد ودقايق سماح وجدول خصومات بالدرجات، ونسب بيع لو حابب.',
-    'آخر الشهر: من «حساب الموظف» تشوف الراتب والسلف والخصومات والحافز، وتوافق على الخصم أو تسامح.',
-  ], 'برّه الدايرة البرنامج مابيسجّلش أى مكان — يعنى مش بيراقب الموظف فى مشاويره.'],
-  ['🏷️', 'الملصقات والطباعة', 'ملصق لكل جهاز وفاتورة مطبوعة', [
-    'وصّل الطابعة الحرارية (USB أو بلوتوث أو على كمبيوتر المحل).',
-    'افتح الجهاز أو الصنف ← «اطبع ملصق» — الاسم والسعر والبطارية والسيريال والباركود بيتملوا لوحدهم.',
-    'الطابعة على الكمبيوتر وانت بالموبايل؟ دوس اطبع من الموبايل وهى تطبع فى المحل.',
-    'الفاتورة بتتطبع على نفس الطابعة بعد البيع، أو تروح للزبون واتساب.',
-  ], 'سعر جهاز اتغيّر بعد ما الملصق اتطبع؟ «حالة الملصقات» تطلعلك الأجهزة دى وتطبعها من جديد بدوسة.'],
-  ['🤝', 'الشركا', 'لو حد داخل معاك بفلوس', [
-    'افتح «الأسهم والشراكة» وضيف الشريك.',
-    'حدد عدد الأسهم وتمن السهم ونسبته — أو خليه شريك فى قسم واحد بس (إكسسوار مثلاً).',
-    'المصاريف بتتوزع على الأقسام لوحدها على قد المبيعات، وتقدر تغيّرها بإيدك.',
-    'كل شريك يشوف كل جهاز اتباع فى قسمه: اتشرى بكام واتباع بكام وحصته — وتبعتله تقريره واتساب.',
-    'السحوبات بتتسجل — مفيش «هو أنا أخدت كام؟».',
-  ], ''],
-  ['🔄', 'أكتر من جهاز والنت والنسخة الاحتياطية', 'موبايل + كمبيوتر + موظفين', [
-    'ادخل بنفس الحساب على الكمبيوتر والتابلت — كلهم نفس الأرقام فى ثانية.',
-    'النت فصل؟ البرنامج بيكمّل شغل، وأول ما النت يرجع الكل يتظبط لوحده.',
-    'التليفون اتسرق أو اتكسر؟ نزّل البرنامج على تليفون جديد وادخل بنفس الحساب — تلاقى محلك زى ما هو.',
-    'تليفون موظف ضاع؟ اقفله من عندك عن بعد.',
-    'كل الأجهزة لازم تبقى على نفس النسخة — لما يظهر التحديث حدّث الكل.',
-  ], 'فيه كمان نسخة احتياطية كل يوم لوحدها.'],
-];
-
-const FEATURES = [
-  { g: 'البيع', ic: '🧾', t: 'البيع والفواتير', items: [
-    ['بيع سريع', 'تدوّر على الصنف أو تمسح الباركود، وتقبض كاش أو انستا أو آجل على حساب العميل.'],
-    ['تقسيم الدفع', 'جزء كاش وجزء انستا وجزء آجل فى نفس الفاتورة، والبرنامج يقولك التوزيع مظبوط ولا لأ.'],
-    ['خصم بحارس', 'الخصم مايعدّيش أقل سعر بيع — الموظف مايقدرش يبيع بخسارة.'],
-    ['بدل (جهاز بجهاز)', 'تشترى جهاز الزبون وتبيعله الجديد فى عملية واحدة.'],
-    ['آخر ٤ أرقام من السيريال', 'لو عندك كذا جهاز بنفس الاسم، البرنامج يسألك أنهى واحد فى إيدك — فتبيع الجهاز الصح.'],
-    ['الفاتورة واتساب أو طباعة', 'تتطبع على الطابعة الحرارية أو تروح للزبون رسالة على الواتساب.'],
-    ['بنود اتفاق جاهزة', 'جمل الضمان والاتفاق تتحط فى الفاتورة بدوسة.'],
-    ['مرتجعات', 'مرتجع بيع وشرا، والبرنامج بيحسب أثره على الربح والدين لوحده.'],
-    ['حجز بعربون', 'تحجز جهاز لزبون بعربون، ولو اتلغى العربون يرجع بسند.'],
-  ]},
-  { g: 'المخزن', ic: '📦', t: 'المخزن والبضاعة', items: [
-    ['مخزن مقسوم', 'جديد، ومستعمل، وأيكلود، وإكسسوار — وكل جهاز بكارته وسيرياله وبطاريته ومساحته.'],
-    ['الجهاز الراجع بكارت جديد', 'لو جهاز اتباع ورجع، بياخد كارت جديد، والقديم يفضل عليه حكايته كاملة.'],
-    ['بضاعة أول المدة', 'جدول المالك متقسم قسم وتصنيف، ولما تخلص تقفله بكود المالك.'],
-    ['لصق من إكسل أو واتساب', 'الأصناف كلها تنزل مرة واحدة من غير كتابة صنف صنف.'],
-    ['قراية الكرتونة', 'تصوّر الكرتونة فى فاتورة الشرا، والذكاء الاصطناعى يقرا الموديل والمساحة والسيريال.'],
-    ['أسماء التوكيل', 'الأسماء المكتوبة عشوائى البرنامج يقترحلك اسمها الرسمى زى التوكيل.'],
-    ['جرد بالمسح', 'تمسك قارئ الباركود وتعدّى على البضاعة.'],
-    ['جرد بالغياب', 'قسم قسم، وتعلّم على كل صنف: موجود ✅ أو مش موجود ❌.'],
-    ['تعديل الأسعار زى الإكسل', 'خانة تحت خانة، من غير ما تفتح كل صنف لوحده.'],
-    ['أجهزة التقطيع', 'تشترى جهاز وتبيعه قطع غيار، وتعرف كسبت منه كام.'],
-    ['البيانات الناقصة', 'شاشة بالأجهزة اللى ناقصها لون أو مساحة أو سيريال.'],
-    ['مخازن وفروع', 'أكتر من مخزن وتحويل البضاعة بينهم.'],
-    ['أرشيف المباع', 'كل جهاز اتباع: لمين وبكام وإمتى وبأنهى فاتورة.'],
-  ]},
-  { g: 'المخزن', ic: '🏷️', t: 'الباركود والملصقات', items: [
-    ['امسح وبيع', 'قارئ USB أو بلوتوث أو كاميرا الموبايل — المسحة تدخل الصنف الفاتورة على طول.'],
-    ['ملصق لكل جهاز', 'الاسم والسعر والبطارية والسيريال والباركود بيتملوا لوحدهم.'],
-    ['اطبع من بعيد', 'تدوس اطبع من الموبايل، والطابعة اللى على كمبيوتر المحل تطبع — حتى لو مش على نفس الواى فاى.'],
-    ['حالة الملصقات', 'أجهزة سعرها اتغيّر بعد ما الملصق اتطبع، وتطبعلها ملصق جديد بدوسة.'],
-    ['ملصق بصورة', 'كارت شحن أو سكرين شوت أو حساب انستا يتطبع على ملصق.'],
-  ]},
-  { g: 'الفلوس', ic: '💰', t: 'الخزنة والدرج', items: [
-    ['كل جيوبك', 'الدرج، والانستا، والمحافظ — تعرف كل جنيه فين.'],
-    ['عدّ الدرج', 'آخر اليوم تعدّ، والبرنامج يقولك زاد ولا نقص وليه.'],
-    ['كل حركة باسم اللى عملها', 'وساعتها — مفيش حاجة اسمها «القطة كلت الفلوس».'],
-    ['تحويل بين الجيوب', 'من الدرج للانستا والعكس بدوسة.'],
-    ['تقفيل اليومية', 'وتذكير الصبح بمطابقة الدرج.'],
-    ['الكشكول', 'بس كشكول بيحسب لوحده: وارد وصادر وصافى اليوم، وليه صندوق أسود بكل حركة.'],
-    ['وكالة الكاش', 'دفتر لوحده للتحويلات بالعمولة، وتصوّر رسالة التحويل والكارت يتملى لوحده.'],
-  ]},
-  { g: 'الفلوس', ic: '📈', t: 'رأس المال والربح', items: [
-    ['حكاية رأس المال', 'كان معاك كام، وبقى كام، وليه: البضاعة، والفلوس اللى فى الدرج، والفلوس اللى برة عند الناس.', 1],
-    ['رأس مال كل قسم شهر بشهر', 'المستعمل كان كام وبقى كام، وإيه اللى دخل وإيه اللى طلع.', 1],
-    ['لوحة المحل', 'المحل يسوى كام، والمفروض يسوى كام، والناقص راح فين.', 1],
-    ['منين الرقم ده؟', 'دوس على صافى الربح يفكلك الرقم سطر سطر: ربح البضاعة ناقص الخصومات والمرتجعات والمصاريف.', 1],
-    ['ربح كل قسم لوحده', 'جديد ومستعمل وإكسسوار — كل قسم بربحه.'],
-    ['أعلى وأوطى ١٠ أصناف', 'بالهامش: مين بيكسبك ومين واكل فلوسك.', 1],
-    ['مقارنة بالفترة اللى قبلها', 'الشهر ده جنب الشهر اللى فات بنفس عدد الأيام.'],
-    ['توقع السيولة', 'الخزنة هتكفى الأسبوع الجاى ولا لأ.', 1],
-    ['المصاريف بأنواعها', 'مصروف بينزّل الربح، ولا رأس مال، ولا بضاعة.'],
-  ]},
-  { g: 'الشركا', ic: '🤝', t: 'الشركا والمستثمرين', items: [
-    ['شركا بالأسهم', 'انت تختار عدد الأسهم وتمن السهم ونسبة كل واحد.', 1],
-    ['شريك فى قسم', 'واحد فى الإكسسوار، وواحد فى الجديد، وواحد فى المستعمل — كل واحد من ربح قسمه بنسبته.', 1],
-    ['المصاريف على الأقسام', 'بتتوزع لوحدها على قد مبيعات كل قسم، وانت تقدر تغيّر التوزيع بإيدك.', 1],
-    ['شفافية للشريك', 'يشوف كل جهاز اتباع فى قسمه: اتشرى بكام واتباع بكام وحصته منه.', 1],
-    ['تقرير الشريك', 'ملف تبعته على الواتساب أو تطبعه.'],
-    ['السحوبات والتسوية', 'كل سحب متسجل — مفيش حد يقول «هو أنا أخدت كام؟».'],
-  ]},
-  { g: 'العملا', ic: '👥', t: 'العملا والديون', items: [
-    ['أعمار الديون', 'العملا متقسمين: الأخضر لسه جديد، والأحمر فات عليه ٣ شهور.', 1],
-    ['كشف حساب تفصيلى', 'على الواتساب رسالة أو ملف، أو تطبعه.', 1],
-    ['الكشوفات مرة واحدة', 'تبعت لكل اللى عليهم فلوس فى خطوة واحدة.'],
-    ['ملاحظة إجبارية', 'أى تحصيل أو سند على حساب عميل لازم يتكتب جنبه السبب.'],
-    ['زباين العروض', 'تفلتر الناس حسب اللى اشتروه، وتبعتلهم عرض على الواتساب.', 1],
-    ['التأجيلات', 'وجنب كل واحد فات كام يوم.'],
-    ['التقسيط', 'بأقساطه ومواعيده، والفايدة ربح مع كل قسط يتدفع.'],
-    ['تذكير على الواتساب', 'مين عليه فلوس ومين بقاله شهر ماجاش.'],
-    ['متابعة الضمان', 'كل جهاز وضمانه بيخلص إمتى.'],
-  ]},
-  { g: 'الموظفين', ic: '👷', t: 'الموظفين والحضور', items: [
-    ['كود ربط', 'الموظف ينزّل البرنامج على تليفونه ويدخل على نفس المحل.'],
-    ['صلاحيات', 'يبيع آه، يشوف الربح لأ، يمسح فاتورة لأ — انت اللى بتختار.'],
-    ['الحضور بالموقع', 'تحط دايرة حوالين المحل، والموظف يدوس «وصلت» و«مشيت»، والبرنامج مايقبلهاش غير وهو جوّه الدايرة.', 1],
-    ['كشف الموقع المزيف', 'لو شغّل برنامج يغيّر مكانه، الحركة مابتتسجلش ويوصلك تنبيه.', 1],
-    ['غرامات بالدرجات', 'أول ساعة تأخير بمبلغ، والتانية بمبلغ أكبر، والغياب ليه خصم — وآخر الشهر انت اللى توافق أو تسامح.', 1],
-    ['نسب البيع', 'مثلاً ٥٪ من الإكسسوار، أو ١٠ جنيه على كل سكرينة — بتتحسب لوحدها مع كل فاتورة.', 1],
-    ['حساب الموظف والتسوية', 'الراتب والسلف والخصم والحافز وصافى الشهر.'],
-    ['مبيعات كل موظف', 'مين باع بكام.'],
-    ['لوحة الشغل والرسايل', 'مهام ونقاش، وبريد خاص لكل موظف، وجرس يفضل يرن لحد ما يرد «جاى».'],
-  ]},
-  { g: 'الأجهزة', ic: '🔄', t: 'المزامنة والكمبيوتر', items: [
-    ['كل الأجهزة نفس الأرقام', 'الفاتورة تتسجل على الكمبيوتر تظهر على موبايلك فى ثانية.'],
-    ['شغّال والنت فاصل', 'تليفون واحد يفضل يسجّل، وأول ما النت يرجع الكل يتظبط لوحده.'],
-    ['نسخة على السحابة', 'التليفون اتسرق أو وقع؟ تنزّل البرنامج على تليفون جديد تلاقى محلك زى ما هو.'],
-    ['قفل عن بعد', 'تليفون موظف اتسرق؟ تقفله من عندك.'],
-    ['برنامج الكمبيوتر', 'نفس البرنامج بشاشة كبيرة، بتابات زى المتصفح واختصارات كيبورد.'],
-    ['شاشة للزبون', 'تلف الموبايل للزبون: صور واسم وسعر بس — من غير سعر شرا ولا ربح.'],
-  ]},
-  { g: 'الأمان', ic: '🔒', t: 'الأمان والمراجعة', items: [
-    ['إخفاء الأرقام', 'دوسة على العين والأرقام تستخبى نجوم لو فيه زبون جنبك.'],
-    ['كود المالك', 'العمليات الحساسة مابتتعملش غير بيه.'],
-    ['أقفال الشاشات', 'تقفل شاشات معيّنة على تليفونك برقم أو نمط.'],
-    ['سلة المحذوفات', 'مين مسح، ومن أنهى تليفون، وليه.'],
-    ['غرفة التحكم', 'بتفحص الحسابات لوحدها وتقولك فين المشكلة قبل ما تكبر.'],
-    ['نسخة احتياطية كل يوم', 'وفحص استرجاع كل أسبوع.'],
-  ]},
-  { g: 'الذكاء', ic: '🤖', t: 'المساعد الذكى', items: [
-    ['اسأله بالكتابة أو بصوتك', '«كسبت كام النهارده؟» يرد عليك على طول.'],
-    ['ملخص الصبح', 'كل صبح يقولك ملخص امبارح واللى محتاج تعمله النهارده.'],
-    ['بحث بالعربى', 'اكتب «١٣ برو ماكس» يطلعلك iPhone 13 Pro Max — عربى ولا إنجليزى كله بيوصل لنفس الجهاز.', 1],
-    ['بحث شامل', 'خانة واحدة تلاقى فيها الصنف والعميل والفاتورة وسند الخزنة.', 1],
-    ['فلترة بالعمود', 'فى أى جدول: تدوس على العمود وتختار، وتطلّعه على إكسل أو تطبعه.', 1],
-  ]},
-  { g: 'تانى', ic: '➕', t: 'حاجات تانية', items: [
-    ['الصيانة', 'تذكرة صيانة بمقدم وتحصيل نهائى.'],
-    ['النشر على فيسبوك', 'تنزّل الأجهزة على صفحتك من البرنامج.'],
-    ['إشعارات التليجرام', 'تقارير وتنبيهات توصلك على التليجرام.'],
-    ['قوالب الرسايل', 'رسايل الواتساب جاهزة ومتظبطة على مزاجك.'],
-    ['محل تجريبى', 'تجرّب البرنامج على محل وهمى قبل ما تبدأ.'],
-  ]},
-];
-
-const KEYS = [
-  ['الشغل', null],
-  ['Ctrl + K', 'روح لأى شاشة بالكتابة (لوحة الأوامر)'],
-  ['Ctrl + B', 'فاتورة بيع جديدة'],
-  ['Ctrl + Shift + B', 'فاتورة شرا جديدة'],
-  ['Ctrl + Shift + M', 'المخزن'],
-  ['Ctrl + Shift + C', 'العملاء'],
-  ['Ctrl + Shift + K', 'الكشكول'],
-  ['Ctrl + Shift + F', 'الخزينة'],
-  ['جوّه الفاتورة', null],
-  ['F2', 'ضيف صنف للفاتورة'],
-  ['F4', 'خد المبلغ كله كاش'],
-  ['F9', 'احفظ الفاتورة'],
-  ['التابات', null],
-  ['Ctrl + T', 'افتح صفحة جديدة'],
-  ['Ctrl + W', 'اقفل التابة اللى انت فيها'],
-  ['Ctrl + Tab', 'التابة اللى بعدها'],
-  ['Ctrl + Shift + Tab', 'التابة اللى قبلها'],
-  ['Ctrl + 1 … 8', 'روح للتابة رقم كذا'],
-  ['Ctrl + 9', 'آخر تابة'],
-  ['التنقّل', null],
-  ['Alt + ←', 'رجوع'],
-  ['Alt + →', 'للأمام'],
-  ['Alt + Home', 'الشاشة الرئيسية'],
-  ['Ctrl + M', 'افتح القايمة الجانبية'],
-  ['F1', 'جدول الاختصارات ده'],
-  ['جوّه الجداول', null],
-  ['↑ / ↓', 'تتنقل بين السطور'],
-  ['Shift + ↑ / ↓', 'تحدد كذا سطر'],
-  ['Ctrl + A', 'تحدد الكل'],
-  ['Enter', 'تفتح السطر'],
-  ['Esc', 'تلغى التحديد'],
-  ['شكل الشاشة', null],
-  ['Ctrl + =', 'كبّر شكل البرنامج'],
-  ['Ctrl + -', 'صغّر شكل البرنامج'],
-  ['Ctrl + 0', 'رجّع الحجم الطبيعى'],
-];
-
-const FAQ = [
-  ['البداية', 'البرنامج ده لمين؟', 'لأى محل موبايلات: جديد ومستعمل وأيكلود وإكسسوار وصيانة. صاحب المحل بيتابع كل حاجة، والموظفين بيبيعوا بصلاحيات انت اللى بتحددها.'],
-  ['البداية', 'بيشتغل على إيه؟', 'على موبايلات وتابلت أندرويد، وعلى كمبيوتر ويندوز — نفس البرنامج ونفس الحساب. الآيفون مش مدعوم دلوقتى.'],
-  ['البداية', 'أنزّله منين؟', 'من الزراير اللى فوق فى الصفحة دى: «حمّل للموبايل» و«حمّل للكمبيوتر». اللينك ده دايماً بيجيب آخر نسخة.'],
-  ['البداية', 'التليفون بيقولى «تطبيق غير معروف» أو مش راضى يسطّب؟', 'ده عادى لأن البرنامج مش من متجر جوجل. لما يسألك «تسمح بالتثبيت من المصدر ده؟» دوس «الإعدادات» وفعّل «السماح»، وارجع دوس «تثبيت».'],
-  ['البداية', 'الكمبيوتر بيتسطّب إزاى؟', 'تنزّل ملف الكمبيوتر، تفك الضغط فى فولدر، وتشغّل alshabh_pos.exe. ولو الويندوز طلّعلك تحذير أزرق دوس «More info» وبعدين «Run anyway».'],
-  ['البداية', 'ينفع أجرّب قبل ما أبدأ على بضاعتى؟', 'آه. من شاشة الدخول «جرّب البرنامج على محل وهمى» — بضاعة وعملاء وفواتير جاهزين، فى ملف لوحده مايتخلطش بشغلك ولا بيترفع على السيرفر، ولما تخلص «اخرج وامسح».'],
-  ['البداية', 'الاشتراك والتجديد إزاى؟', 'من «الدعم والاشتراك ← اشتراكك» تشوف باقتك وبتخلص إمتى وعدد الأجهزة. عايز تجدّد؟ دوس «اطلبها» والكود بيوصلك، أو «عندى كود — فعّله». وقبل الانتهاء بأسبوع بيظهرلك تنبيه.'],
-  ['البضاعة', 'عندى بضاعة كتير، هكتبها صنف صنف؟', 'لأ. لو الأصناف عندك فى إكسل أو رسالة واتساب انسخها والصقها فى «بضاعة أول المدة» وتنزل كلها مرة واحدة. ولما تخلص تقفل أول المدة بكود المالك.'],
-  ['البضاعة', 'إيه الفرق بين بضاعة أول المدة وفاتورة الشرا؟', 'أول المدة = البضاعة اللى عندك أصلاً يوم ما بدأت، مابتطلّعش فلوس من الدرج ولا تعمل دين على مورد. فاتورة الشرا = بضاعة جديدة جاية من تاجر، بتدفعها كاش أو انستا أو آجل على حساب المورد.'],
-  ['البضاعة', 'لو جهاز اتباع ورجعلى؟', 'بياخد كارت جديد، والسيريال بيتنقل له، والكارت القديم يفضل عليه حكايته كاملة. والسيريال مايتكررش بين كارتين أبداً.'],
-  ['البضاعة', 'عندى ٣ أجهزة بنفس الاسم، هعرف أبيع أنهى واحد؟', 'آه. جنب اسم الجهاز آخر ٤ أرقام من السيريال، والبرنامج يسألك «أنهى واحد فى إيدك؟» — فتبيع الجهاز الصح وحسابه يفضل مظبوط.'],
-  ['البضاعة', 'الموظف كتب الاسم غلط أو بالعربى، هلاقى الجهاز؟', 'آه. اكتب «١٣ برو ماكس» يطلعلك iPhone 13 Pro Max. والبحث الشامل بيدوّر فى الأصناف والعملاء والفواتير والسندات من خانة واحدة. وفيه شاشة «تظبيط الأسماء» تقترحلك الاسم الرسمى.'],
-  ['البضاعة', 'بجرد إزاى؟', 'تلات طرق: جرد بالمسح (تعدّى بالقارئ على البضاعة)، وجرد بالغياب (قسم قسم: موجود ولا لأ)، وجرد بمسح السيريال للأجهزة. وأى فرق بيتسجل بسبب.'],
-  ['البيع', 'الزبون عايز يدفع جزء كاش وجزء انستا؟', 'تقسيم الدفع: تكتب كل جزء، والبرنامج يقولك التوزيع مظبوط ولا لأ. والباقى ممكن يبقى آجل على حسابه.'],
-  ['البيع', 'الموظف ممكن يدّى خصم كبير ويبيع بخسارة؟', 'لأ. فيه «أقل سعر بيع» لكل صنف، والخصم مايعدّيهوش — والحارس ده فى قلب البرنامج مش فى الشاشة بس.'],
-  ['البيع', 'زبون جايب جهازه عايز يبدّل؟', 'زرار «بدل»: تشترى جهازه وتبيعله الجديد فى نفس العملية، والفرق يتحسب لوحده.'],
-  ['البيع', 'الفاتورة بتوصل للزبون إزاى؟', 'تتطبع على الطابعة الحرارية، أو تروحله رسالة على الواتساب، أو ملف.'],
-  ['الفلوس', 'الدرج ناقص، أعرف مين؟', 'كل حركة متسجلة باسم اللى عملها وساعتها. وآخر اليوم تعدّ الدرج والبرنامج يقولك زاد ولا نقص وليه.'],
-  ['الفلوس', 'أنا كسبان ولا خسران فعلاً؟', 'افتح «الأرباح والخسائر»، ودوس على «صافى الربح» يفكلك الرقم سطر سطر: ربح البضاعة ناقص الخصومات والمرتجعات والمصاريف. وتقدر تقارن الشهر ده باللى قبله.'],
-  ['الفلوس', 'رأس مالى زاد ولا نقص؟', '«حكاية رأس المال»: كان معاك كام وبقى كام وليه — البضاعة اللى على الرف، والفلوس اللى فى الدرج، والفلوس اللى برة عند الناس. و«رأس مال الأقسام» بيوريك كل قسم لوحده شهر بشهر.'],
-  ['الفلوس', 'الفلوس بتطير ومش عارف راحت فين؟', '«لوحة المحل» بتقولك المحل يسوى كام، والمفروض يسوى كام، والناقص راح فين.'],
-  ['الفلوس', 'الخزنة هتكفى الأسبوع الجاى؟', '«توقع السيولة»: الكاش اللى معاك + متوسط الداخل والخارج + الأقساط المتوقعة، ويطلعلك الحكم على طول.'],
-  ['الفلوس', 'إيه هو الكشكول؟', 'كشكول المحل بس بيحسب لوحده: وارد وصادر وصافى اليوم، وليه صندوق أسود بكل حركة اتعملت حتى لو اتمسحت. وهو ملف لوحده مايلخبطش حسابات المحل.'],
-  ['الفلوس', 'بشتغل وكالة كاش بالعمولة، ينفع؟', 'آه، وكالة الكاش دفتر لوحده بعملته وعمولته، وتقدر تصوّر رسالة التحويل والكارت يتملى لوحده.'],
-  ['الشركا', 'صاحبى عايز يدخل معايا بفلوس، البرنامج يحسبها إزاى؟', 'الشركا بالأسهم: انت تختار عدد الأسهم وتمن السهم ونسبة كل واحد، وكل شريك ليه شاشة فيها رأس ماله وأرباحه وسحوباته.'],
-  ['الشركا', 'ينفع شريك يدخل فى الإكسسوار بس؟', 'آه. كل شريك يدخل فى القسم اللى هو عايزه — إكسسوار أو جديد أو مستعمل — وياخد نسبته من ربح قسمه بس.'],
-  ['الشركا', 'المصاريف بتتخصم من الشريك إزاى؟', 'بتتوزع لوحدها على الأقسام على قد مبيعات كل قسم، وانت تقدر تغيّر التوزيع بإيدك: بالنسبة أو بالمبلغ أو كله على قسم واحد. والشريك يشوف نصيبه قبل المصاريف وبعدها.'],
-  ['الشركا', 'الشريك عايز يتأكد من حسابه؟', 'يشوف كل جهاز اتباع فى قسمه: اتشرى بكام واتباع بكام وحصته منه. وتبعتله تقريره ملف على الواتساب.'],
-  ['العملا', 'فيه ناس عليها فلوس بقالها شهور؟', '«أعمار الديون»: العملا متقسمين بالألوان — الأخضر لسه جديد والأحمر فات عليه ٣ شهور — وجنب كل واحد آخر مرة دفع إمتى.'],
-  ['العملا', 'أبعت للعميل كشف حسابه إزاى؟', 'تدوس على العميل وتبعتله كشف حساب تفصيلى على الواتساب رسالة أو ملف، أو تطبعه. وتقدر تبعت الكشوفات لكل اللى عليهم فلوس مرة واحدة.'],
-  ['العملا', 'العميل بيقول الحساب غلط؟', 'كل حركة على حسابه مكتوب جنبها السبب والساعة واللى عملها — مفيش تحصيل ولا سند من غير ملاحظة.'],
-  ['العملا', 'عايز أبعت عرض لزباينى القدام؟', '«الزبائن والعروض»: تفلتر الناس حسب اللى اشتروه، وتبعتلهم عرض على الواتساب، والبرنامج يفتكر مين اتبعتله إمتى.'],
-  ['العملا', 'فيه تقسيط؟', 'آه، بأقساطه ومواعيده وتذكيراته، والفايدة بتتحسب ربح مع كل قسط يتدفع. ولو الجهاز رجع، خطة التقسيط بتتقفل لوحدها.'],
-  ['الموظفين', 'أضيف موظف إزاى؟', 'من «الموظفين» تديله كود الربط، ينزّل البرنامج على تليفونه ويدخل بيه على نفس المحل. وانت تختار صلاحياته: يبيع آه، يشوف الربح لأ، يمسح فاتورة لأ.'],
-  ['الموظفين', 'الحضور بالموقع بيشتغل إزاى؟', 'من «الحضور والانصراف ← الإعدادات» وانت واقف جوّه المحل تحدد مكانه (دايرة من ٥٠ لـ٢٠٠ متر). الموظف يدوس «وصلت» و«مشيت»، والبرنامج مايقبلهاش غير والـGPS مفتوح وهو جوّه الدايرة. وبرّه الدايرة مابيتسجلش أى مكان — يعنى مش بنراقب الموظف فى مشاويره.'],
-  ['الموظفين', 'لو الموظف شغّل برنامج يغيّر مكانه؟', 'البرنامج بيكشف الموقع المزيف، والحركة مابتتسجلش، ويوصلك تنبيه.'],
-  ['الموظفين', 'الغرامات بتتخصم لوحدها؟', 'لأ. انت بتحط ميعاد لكل موظف ودقايق سماح وجدول خصومات بالدرجات (أول ساعة · تانى ساعة · الغياب)، والخصم بيتحسب — بس مابيتخصمش غير لما انت توافق آخر الشهر، وتقدر تسامح فى يوم بسبب.'],
-  ['الموظفين', 'أدّى الموظف نسبة على البيع؟', 'من حساب الموظف ← «نسب البيع»: نسبة من قسم أو تصنيف (مثلاً ٥٪ من الإكسسوار) أو مبلغ ثابت على كل قطعة (١٠ جنيه على كل سكرينة)، والحافز بيتحسب لوحده مع كل فاتورة.'],
-  ['الأجهزة', 'الموظف يبيع على الكمبيوتر وأنا أشوف من الموبايل؟', 'آه. الفاتورة تتسجل هنا تظهر عندك هناك فى ثانية — كل الأجهزة نفس الأرقام.'],
-  ['الأجهزة', 'النت عندى بيفصل كتير؟', 'تختار تليفون واحد يفضل يسجّل والنت فاصل، وأول ما النت يرجع الكل يتظبط لوحده.'],
-  ['الأجهزة', 'التليفون اتسرق أو اتكسر، بياناتى راحت؟', 'لأ. بياناتك متشالة على السحابة، تنزّل البرنامج على تليفون جديد تلاقى محلك زى ما هو. ولو تليفون موظف اتسرق تقفله من عندك عن بعد. وفيه كمان نسخة احتياطية كل يوم.'],
-  ['الأجهزة', 'التحديثات بتنزل إزاى؟', 'البرنامج بيقولك لما يكون فيه نسخة جديدة وبيحدّث نفسه، على الموبايل وعلى الكمبيوتر. وكل الأجهزة لازم تبقى على نفس النسخة عشان المزامنة تفضل مظبوطة.'],
-  ['الأمان', 'زبون واقف جنبى وشايف الأرقام؟', 'دوسة على أيقونة العين والأرقام تستخبى نجوم. ودوسة تانية ترجع.'],
-  ['الأمان', 'حد مسح فاتورة، أعرف؟', 'سلة المحذوفات فيها كل حاجة اتمسحت: مين مسحها، ومن أنهى تليفون، وليه — وأى مسح لازم يتكتب سببه.'],
-  ['الأمان', 'فيه حاجة بتراجع الحسابات لوحدها؟', '«غرفة التحكم» بتفحص الحسابات لوحدها وتقولك فين المشكلة قبل ما تكبر.'],
-  ['الذكاء', 'المساعد الذكى بيعمل إيه؟', 'تسأله بالكتابة أو بصوتك: «كسبت كام النهارده؟» يرد على طول. وكل صبح يقولك ملخص امبارح واللى محتاج تعمله النهارده.'],
-  ['الدعم', 'عندى مشكلة أو اقتراح؟', 'من جوّه البرنامج: «الدعم والاشتراك ← الدعم والشكاوى». اختار النوع (شكوى · مشكلة · اقتراح · سؤال) واكتب حصلت إمتى وفى أنهى شاشة. الرد بيوصلك فى نفس الشاشة.'],
-];
-
-// ───── رسم الصفحة ─────
 const norm = (s) => (s || '').toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[ًٌٍَُِّْـ]/g, '')
   .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-
-function ytId(u) {
-  if (!u) return '';
-  const m = u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
-  return m ? m[1] : '';
-}
-document.getElementById('vids').innerHTML = VIDEOS.map((v) => {
-  const id = ytId(v.youtube);
-  const frame = id
-    ? `<iframe src="https://www.youtube.com/embed/${id}" title="${esc(v.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe>`
-    : `<div class="soon">⏳ قريب</div>`;
-  return `<div class="vid"><div class="frame">${frame}</div><div class="t">${esc(v.title)}<small>${esc(v.sub)}</small></div></div>`;
-}).join('');
-
+const ar = (n) => Number(n).toLocaleString('ar-EG');
 const strip = (h) => String(h).replace(/<[^>]+>/g, '');
+
+// الفيديوهات: صورة الغلاف الأول، والفيديو يتحمّل لما يدوس بس (الصفحة تفضل خفيفة)
+const vids = document.getElementById('vids');
+vids.innerHTML = VIDEOS.map((v) => `<div class="vid rv"><div class="fr" data-id="${v.id}" style="background-image:url('https://i.ytimg.com/vi/${v.id}/hqdefault.jpg')" role="button" aria-label="شغّل ${esc(v.t)}">
+  <div class="play"></div><span class="dur">${v.d}</span></div><div class="t"><b>${esc(v.t)}</b><small>${esc(v.s)}</small></div></div>`).join('');
+vids.addEventListener('click', (e) => {
+  const fr = e.target.closest('.fr'); if (!fr || fr.querySelector('iframe')) return;
+  fr.innerHTML = `<iframe src="https://www.youtube.com/embed/${fr.dataset.id}?autoplay=1&rel=0" title="فيديو" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>`;
+});
+
+// الأرقام
+document.getElementById('st-f').textContent = '+' + ar(Math.floor(FEATURES.reduce((n, s) => n + s.items.length, 0) / 10) * 10);
+document.getElementById('st-g').textContent = ar(GUIDE.length);
+document.getElementById('st-v').textContent = ar(VIDEOS.length);
+
+// 🧩 المميزات زى التطبيقات: مربع لكل قسم، ودوسة تفتح تفاصيله تحت
+const COLORS = ['#3D7BFF', '#F59E0B', '#8B5CF6', '#10B981', '#EF4444', '#0EA5E9', '#EC4899', '#F97316', '#6366F1', '#14B8A6', '#7C3AED', '#64748B'];
+const grid = document.getElementById('apps-grid'), panel = document.getElementById('app-panel');
+grid.innerHTML = FEATURES.map((s, i) => `<button type="button" class="app" data-i="${i}" style="--c:${COLORS[i % COLORS.length]}">
+  <span class="ai">${s.ic}</span><b>${esc(s.t)}</b><small>${ar(s.items.length)} ميزة</small></button>`).join('');
+function pick(i) {
+  const s = FEATURES[i], c = COLORS[i % COLORS.length];
+  grid.querySelectorAll('.app').forEach((b) => b.classList.toggle('on', +b.dataset.i === i));
+  panel.style.setProperty('--c', c);
+  panel.innerHTML = `<h3><span class="ai">${s.ic}</span>${esc(s.t)}</h3><ul>${s.items.map(([b, d, n]) =>
+    `<li><div><b>${esc(b)}</b>${n ? '<span class="new">جديد</span>' : ''}<span>${esc(d)}</span></div></li>`).join('')}</ul>`;
+}
+grid.addEventListener('click', (e) => {
+  const b = e.target.closest('.app'); if (!b) return;
+  pick(+b.dataset.i);
+  if (innerWidth < 1020) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+pick(0);
+
+// 📘 الشرح
 const glist = document.getElementById('glist');
 glist.innerHTML = GUIDE.map(([ic, t, sub, steps, tip]) => `<details class="gd" data-txt="${esc(norm(t + ' ' + sub + ' ' + strip(steps.join(' ')) + ' ' + strip(tip)))}">
   <summary><span class="ic">${ic}</span><span>${esc(t)}<small>${esc(sub)}</small></span></summary>
-  <ol>${steps.map((s) => `<li>${s}</li>`).join('')}</ol>${tip ? `<div class="tip">💡 ${tip}</div>` : ''}</details>`).join('');
+  <ol>${steps.map((s) => `<li>${s}</li>`).join('')}</ol>${tip ? `<div class="gtip">💡 ${tip}</div>` : ''}</details>`).join('');
 
-const fgrid = document.getElementById('fgrid');
-fgrid.innerHTML = FEATURES.map((s, i) => `<div class="card" data-g="${esc(s.g)}" data-i="${i}"><h3><span class="ic">${s.ic}</span>${esc(s.t)}</h3><ul>${
-  s.items.map(([b, d, n]) => `<li data-txt="${esc(norm(s.t + ' ' + b + ' ' + d))}"><b>${esc(b)}</b>${n ? '<span class="new">جديد</span>' : ''} — <span>${esc(d)}</span></li>`).join('')}</ul></div>`).join('');
-
-const ktb = document.querySelector('#ktable tbody');
-ktb.innerHTML = KEYS.map(([k, d]) => d === null
+// ⌨️ الاختصارات
+document.querySelector('#ktable tbody').innerHTML = KEYS.map(([k, d]) => d === null
   ? `<tr class="g"><td colspan="2">${esc(k)}</td></tr>`
   : `<tr><td>${k.split(' + ').map((x) => `<kbd>${esc(x)}</kbd>`).join(' + ')}</td><td>${esc(d)}</td></tr>`).join('');
 
+// ❓ الأسئلة
 const qlist = document.getElementById('qlist');
-qlist.innerHTML = FAQ.map(([c, q, a]) => `<details class="qa" data-g="${esc(c)}" data-txt="${esc(norm(c + ' ' + q + ' ' + a))}"><summary>${esc(q)}<span class="cat">${esc(c)}</span></summary><div class="a">${esc(a)}</div></details>`).join('');
+// أول ٨ أسئلة بس، والباقى بزرار — ولو فيه بحث أو قسم متختار بيظهر كل اللى ينفع
+const QSHOW = 8;
+const moreq = document.getElementById('moreq');
+moreq.textContent = `اعرض كل الأسئلة (${ar(FAQ.length)})`;
+moreq.addEventListener('click', () => { qlist.classList.add('all'); moreq.classList.add('hide'); });
+qlist.innerHTML = FAQ.map(([c, q, a], i) => `<details class="qa${i >= QSHOW ? ' more' : ''}" data-g="${esc(c)}" data-txt="${esc(norm(c + ' ' + q + ' ' + a))}"><summary><span class="cat">${esc(c)}</span>${esc(q)}</summary><div class="a">${esc(a)}</div></details>`).join('');
+let qCur = 'الكل';
+const qf = document.getElementById('qfilters');
+qf.innerHTML = ['الكل', ...new Set(FAQ.map((x) => x[0]))].map((g) => `<button type="button" data-g="${esc(g)}" class="${g === 'الكل' ? 'on' : ''}">${esc(g)}</button>`).join('');
+qf.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  qCur = b.dataset.g; qf.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); apply();
+});
 
-function chips(el, groups, onPick) {
-  let cur = 'الكل';
-  el.innerHTML = ['الكل', ...groups].map((g) => `<button type="button" data-g="${esc(g)}" class="${g === 'الكل' ? 'on' : ''}">${esc(g)}</button>`).join('');
-  el.addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    cur = b.dataset.g; el.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); onPick(cur);
-  });
-  return () => cur;
-}
-let fCur = 'الكل', qCur = 'الكل';
-chips(document.getElementById('ffilters'), [...new Set(FEATURES.map((s) => s.g))], (g) => { fCur = g; apply(); });
-chips(document.getElementById('qfilters'), [...new Set(FAQ.map((x) => x[0]))], (g) => { qCur = g; apply(); });
-
+// 🔍 البحث: بيدوّر فى الشرح والأسئلة مع بعض
 const qIn = document.getElementById('q');
 function apply() {
   const words = norm(qIn.value).split(/\s+/).filter(Boolean);
   const hit = (txt) => words.every((w) => txt.includes(w));
-  let fShown = 0;
-  fgrid.querySelectorAll('.card').forEach((card) => {
-    let any = 0;
-    card.querySelectorAll('li').forEach((li) => { const ok = hit(li.dataset.txt); li.classList.toggle('hide', !ok); any += ok; });
-    const ok = any > 0 && (fCur === 'الكل' || card.dataset.g === fCur);
-    card.classList.toggle('hide', !ok); fShown += ok;
-  });
-  document.getElementById('fempty').style.display = fShown ? 'none' : 'block';
-  let qShown = 0;
-  qlist.querySelectorAll('details').forEach((d) => {
-    const ok = hit(d.dataset.txt) && (qCur === 'الكل' || d.dataset.g === qCur);
-    d.classList.toggle('hide', !ok); qShown += ok;
-    if (words.length && ok) d.open = true; else if (!words.length) d.open = false;
-  });
-  document.getElementById('qempty').style.display = qShown ? 'none' : 'block';
-  let gShown = 0;
+  let g = 0, q = 0;
   glist.querySelectorAll('details').forEach((d) => {
-    const ok = hit(d.dataset.txt);
-    d.classList.toggle('hide', !ok); gShown += ok;
+    const ok = hit(d.dataset.txt); d.classList.toggle('hide', !ok); g += ok;
     if (words.length && ok) d.open = true; else if (!words.length) d.open = false;
   });
-  document.getElementById('gempty').style.display = gShown ? 'none' : 'block';
+  qlist.querySelectorAll('details').forEach((d) => {
+    const ok = hit(d.dataset.txt) && (qCur === 'الكل' || d.dataset.g === qCur); d.classList.toggle('hide', !ok); q += ok;
+    if (words.length && ok) d.open = true; else if (!words.length) d.open = false;
+  });
+  document.getElementById('gempty').style.display = g ? 'none' : 'block';
+  document.getElementById('qempty').style.display = q ? 'none' : 'block';
+  if (words.length || qCur !== 'الكل') { qlist.classList.add('all'); moreq.classList.add('hide'); }
 }
 qIn.addEventListener('input', apply);
 
-// 📥 الزرارين بيحمّلوا على طول من اللينك الثابت (alshabh-pos.apk · alshabh-pos-windows.zip — بيترفعوا مع كل نسخة).
-// الـAPI هنا للنسخة والتاريخ بس — ولو الإصدار ده مافيهوش الـzip بالاسم الثابت، ناخد اسمه بالنسخة.
+// ✨ ظهور بالراحة وانت نازل
+const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
+document.querySelectorAll('.rv').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+
+// 📥 الزراير بتحمّل على طول من اللينك الثابت (alshabh-pos.apk · alshabh-pos-windows.zip — بيترفعوا مع كل نسخة).
+// الـAPI هنا للنسخة والحجم بس — ولو الإصدار مافيهوش الـzip بالاسم الثابت، ناخد اسمه بالنسخة.
 fetch('https://api.github.com/repos/zpzz300-rgb/alshabh-releases/releases/latest')
   .then((r) => (r.ok ? r.json() : null))
   .then((rel) => {
     if (!rel) return;
-    const names = (rel.assets || []).map((a) => a.name);
-    const win = (rel.assets || []).find((a) => /windows\.zip$/i.test(a.name));
-    if (win && !names.includes('alshabh-pos-windows.zip')) document.getElementById('dl-windows').href = win.browser_download_url;
+    const as = rel.assets || [];
+    const mb = (a) => (a ? ' · ' + ar(Math.round(a.size / 1048576)) + ' ميجا' : '');
+    const apk = as.find((a) => a.name === 'alshabh-pos.apk');
+    const winFixed = as.find((a) => a.name === 'alshabh-pos-windows.zip');
+    const win = winFixed || as.find((a) => /windows\.zip$/i.test(a.name));
+    if (win && !winFixed) document.querySelectorAll('a.dl-windows').forEach((a) => { a.href = win.browser_download_url; });
+    document.querySelectorAll('.sz-a').forEach((e) => { e.textContent = 'أندرويد' + mb(apk); });
+    document.querySelectorAll('.sz-w').forEach((e) => { e.textContent = 'ويندوز' + mb(win); });
     const v = (rel.tag_name || '').replace(/^v/, '');
     const d = rel.published_at ? new Date(rel.published_at).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-    if (v) document.getElementById('ver').textContent = `آخر نسخة: ${v}${d ? ' · نزلت ' + d : ''}`;
+    if (v) document.querySelector('.ver').textContent = `آخر نسخة: ${v}${d ? ' · نزلت ' + d : ''} — الزرار بيحمّلها على طول`;
   })
   .catch(() => {});
 </script>
