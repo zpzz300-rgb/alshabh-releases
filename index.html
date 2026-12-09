@@ -318,7 +318,7 @@
       <p class="lead">برنامج محاسبة ومخزن معمول مخصوص لمحلات الموبايلات: بيع وشرا بالفاتورة، مخزن بالسيريال، خزنة ودرج، عملا وديون، شركا وموظفين. على الموبايل والكمبيوتر بنفس الحساب، وكله بالعربى.</p>
       <div class="ctas">
         <a class="btn p dl-android" href="https://github.com/zpzz300-rgb/alshabh-releases/releases/latest/download/alshabh-pos.apk"><span class="ic">📱</span><span>حمّل للموبايل<small class="sz-a">أندرويد</small></span></a>
-        <a class="btn g dl-windows" href="https://github.com/zpzz300-rgb/alshabh-releases/releases/latest/download/alshabh-pos-windows.zip"><span class="ic">💻</span><span>حمّل للكمبيوتر<small class="sz-w">ويندوز</small></span></a>
+        <a class="btn g dl-windows" href="https://github.com/zpzz300-rgb/alshabh-releases/releases/latest/download/alshabh-pos-setup.exe"><span class="ic">💻</span><span>حمّل للكمبيوتر<small class="sz-w">ويندوز</small></span></a>
       </div>
       <div class="ver">الزرار بيحمّل آخر نسخة على طول، من غير أى صفحات تانية</div>
       <div class="trust"><span>حساب واحد لكل أجهزتك</span><span>شغّال والنت فاصل</span><span>محلك على السحابة</span><span>عربى ١٠٠٪</span></div>
@@ -400,7 +400,7 @@
   <section class="sec wrap" id="start">
     <div class="head rv"><span class="eye">🚀 تبدأ إزاى</span><h2>من التحميل لأول فاتورة.. ٦ خطوات</h2></div>
     <div class="steps">
-      <div class="step rv"><b>نزّل البرنامج</b><p>على الموبايل دوس «حمّل للموبايل» وافتح الملف، ولو سألك «تسمح بالتثبيت؟» قوله «سماح». وعلى الكمبيوتر فك الملف وشغّل <bdi>alshabh_pos.exe</bdi>.</p></div>
+      <div class="step rv"><b>نزّل البرنامج</b><p>على الموبايل دوس «حمّل للموبايل» وافتح الملف، ولو سألك «تسمح بالتثبيت؟» قوله «سماح». وعلى الكمبيوتر شغّل ملف التسطيب وسيب «أيقونة على سطح المكتب» متعلّمة — هتلاقى البرنامج على سطح المكتب.</p></div>
       <div class="step rv"><b>اعمل حسابك</b><p>«إنشاء حساب جديد» بإيميلك، أو «الدخول بحساب Google». نفس الحساب تدخل بيه من أى جهاز.</p></div>
       <div class="step rv"><b>جرّب على محل وهمى</b><p>لو حابب: بضاعة وعملاء وفواتير جاهزين تلعب فيهم، فى ملف لوحده مايتخلطش بشغلك.</p></div>
       <div class="step rv"><b>دخّل البضاعة</b><p>«بضاعة أول المدة»، أو الصق الأصناف من إكسل أو الواتساب مرة واحدة. والجديد بفاتورة شرا.</p></div>
@@ -435,7 +435,7 @@
         <p>حمّل البرنامج دلوقتى على موبايلك وكمبيوترك، ونفس الحساب يشتغل على الاتنين.</p>
         <div class="ctas">
           <a class="btn p dl-android" href="https://github.com/zpzz300-rgb/alshabh-releases/releases/latest/download/alshabh-pos.apk"><span class="ic">📱</span><span>حمّل للموبايل<small class="sz-a">أندرويد</small></span></a>
-          <a class="btn g dl-windows" href="https://github.com/zpzz300-rgb/alshabh-releases/releases/latest/download/alshabh-pos-windows.zip"><span class="ic">💻</span><span>حمّل للكمبيوتر<small class="sz-w">ويندوز</small></span></a>
+          <a class="btn g dl-windows" href="https://github.com/zpzz300-rgb/alshabh-releases/releases/latest/download/alshabh-pos-setup.exe"><span class="ic">💻</span><span>حمّل للكمبيوتر<small class="sz-w">ويندوز</small></span></a>
         </div>
         <div class="contact">
           <div><div class="who">💬 للاشتراك والاستفسار: أبو عمر</div><div>واتساب: <span class="num">0100 100 5891</span></div></div>
@@ -560,8 +560,9 @@ qIn.addEventListener('input', apply);
 const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
 document.querySelectorAll('.rv').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
 
-// 📥 الزراير بتحمّل على طول من اللينك الثابت (alshabh-pos.apk · alshabh-pos-windows.zip — بيترفعوا مع كل نسخة).
-// الـAPI هنا للنسخة والحجم بس — ولو الإصدار مافيهوش الـzip بالاسم الثابت، ناخد اسمه بالنسخة.
+// 📥 الزراير بتحمّل على طول من اللينك الثابت (alshabh-pos.apk · alshabh-pos-setup.exe — بيترفعوا مع كل نسخة).
+// الكمبيوتر = ملف التسطيب (المالك ١٠/١٢): الـzip اللى اتفكّ مالوش أيقونة ومحدش لاقى البرنامج.
+// الـAPI هنا للنسخة والحجم بس — ولو الإصدار مافيهوش ملف التسطيب بالاسم الثابت، ناخد اسمه بالنسخة (وآخر حل الـzip).
 fetch('https://api.github.com/repos/zpzz300-rgb/alshabh-releases/releases/latest')
   .then((r) => (r.ok ? r.json() : null))
   .then((rel) => {
@@ -569,8 +570,8 @@ fetch('https://api.github.com/repos/zpzz300-rgb/alshabh-releases/releases/latest
     const as = rel.assets || [];
     const mb = (a) => (a ? ' · ' + ar(Math.round(a.size / 1048576)) + ' ميجا' : '');
     const apk = as.find((a) => a.name === 'alshabh-pos.apk');
-    const winFixed = as.find((a) => a.name === 'alshabh-pos-windows.zip');
-    const win = winFixed || as.find((a) => /windows\.zip$/i.test(a.name));
+    const winFixed = as.find((a) => a.name === 'alshabh-pos-setup.exe');
+    const win = winFixed || as.find((a) => /setup\.exe$/i.test(a.name)) || as.find((a) => /windows\.zip$/i.test(a.name));
     if (win && !winFixed) document.querySelectorAll('a.dl-windows').forEach((a) => { a.href = win.browser_download_url; });
     document.querySelectorAll('.sz-a').forEach((e) => { e.textContent = 'أندرويد' + mb(apk); });
     document.querySelectorAll('.sz-w').forEach((e) => { e.textContent = 'ويندوز' + mb(win); });
