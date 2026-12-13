@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بطاقة المحل الذكية — الشبح برو</title>
+<meta name="theme-color" content="#0B0E17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand: #D4AF37;
+    --brand-ink: #161100;
+    --bg: #080B12;
+    --bg2: #101522;
+    --card: rgba(255,255,255,0.055);
+    --card-border: rgba(255,255,255,0.12);
+    --ink: #F8FAFC;
+    --muted: #9BA7C0;
+    --pill-bg: rgba(255,255,255,0.08);
+    --shadow: 0 18px 50px -18px rgba(0,0,0,0.65);
+  }
+  body.theme-clean_light {
+    --bg: #F3F6FB;
+    --bg2: #FFFFFF;
+    --card: #FFFFFF;
+    --card-border: rgba(15,23,42,0.08);
+    --ink: #0F172A;
+    --muted: #5C6B84;
+    --pill-bg: #EEF2F8;
+    --shadow: 0 12px 32px -14px rgba(15,23,42,0.14);
+  }
+  body.theme-royal_blue {
+    --bg: #061026;
+    --bg2: #0D1E42;
+    --card: rgba(255,255,255,0.065);
+    --card-border: rgba(147,197,253,0.18);
+    --ink: #F0F6FF;
+    --muted: #9DB7DF;
+    --pill-bg: rgba(59,130,246,0.16);
+  }
+  body.theme-emerald_pro {
+    --bg: #041712;
+    --bg2: #0A2820;
+    --card: rgba(255,255,255,0.06);
+    --card-border: rgba(52,211,153,0.18);
+    --ink: #ECFDF5;
+    --muted: #9CC7B8;
+    --pill-bg: rgba(16,185,129,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { min-height: 100%; overflow-x: hidden; }
+  body {
+    font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    padding-bottom: 44px;
+    position: relative;
+  }
+
+  /* هالة خلفية فاخرة */
+  .aura {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(640px 380px at 82% -6%, color-mix(in srgb, var(--brand) 26%, transparent), transparent 65%),
+      radial-gradient(520px 360px at 10% 35%, color-mix(in srgb, var(--brand) 12%, transparent), transparent 65%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  }
+
+  .shell {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 18px 16px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  /* ── كارت الهيرو ── */
+  .hero {
+    padding: 26px 20px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 92px;
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--brand) 28%, transparent),
+      color-mix(in srgb, var(--brand) 6%, transparent));
+    border-bottom: 1px solid var(--card-border);
+  }
+  .logo-wrap {
+    position: relative;
+    width: 102px;
+    height: 102px;
+    margin: 4px auto 14px;
+    border-radius: 30px;
+    padding: 4px;
+    background: linear-gradient(135deg, var(--brand), color-mix(in srgb, var(--brand) 30%, #ffffff));
+    box-shadow: 0 14px 34px -10px color-mix(in srgb, var(--brand) 55%, transparent);
+  }
+  .logo-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 26px;
+    overflow: hidden;
+    background: var(--bg2);
+    display: grid;
+    place-items: center;
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--brand);
+  }
+  .logo-inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shop-name {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -0.2px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .verified {
+    width: 22px; height: 22px; border-radius: 999px;
+    background: var(--brand); color: var(--brand-ink);
+    display: inline-grid; place-items: center; flex-shrink: 0;
+    font-size: 13px; font-weight: 900;
+  }
+  .tagline { color: var(--muted); font-size: 14.5px; font-weight: 600; margin-bottom: 12px; }
+  .addr-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 999px;
+    background: var(--pill-bg); color: var(--ink);
+    font-size: 12.5px; font-weight: 700; text-decoration: none;
+    max-width: 100%; border: 1px solid var(--card-border);
+  }
+
+  /* ── أزرار التواصل السريع ── */
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .act {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 14px; border-radius: 15px; font-weight: 800; font-size: 14.5px;
+    text-decoration: none; cursor: pointer; border: 1px solid transparent;
+    font-family: inherit; transition: transform .15s, opacity .15s;
+  }
+  .act:active { transform: scale(0.97); }
+  .act.primary {
+    background: linear-gradient(135deg, var(--brand), color-mix(in srgb, var(--brand) 78%, #fff));
+    color: var(--brand-ink);
+    box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--brand) 75%, transparent);
+  }
+  .act.wa { background: #22C55E; color: #052E16; }
+  .act.ghost {
+    background: var(--pill-bg);
+    color: var(--ink);
+    border-color: var(--card-border);
+  }
+  .act.full { grid-column: 1 / -1; }
+
+  /* ── عناوين الأقسام ── */
+  .sec-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4px 10px;
+  }
+  .sec-title {
+    font-size: 15.5px; font-weight: 900; display: flex; align-items: center; gap: 8px;
+  }
+  .sec-title .dot {
+    width: 9px; height: 9px; border-radius: 99px; background: var(--brand);
+    box-shadow: 0 0 10px var(--brand);
+  }
+  .sec-card { padding: 16px; }
+
+  /* ── بانر الدعاية ── */
+  .promo {
+    overflow: hidden;
+    position: relative;
+    border-color: color-mix(in srgb, var(--brand) 45%, var(--card-border));
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--brand) 22%, var(--bg2)),
+      var(--card));
+  }
+  .promo-img { width: 100%; max-height: 220px; object-fit: cover; display: block; border-bottom: 1px solid var(--card-border); }
+  .promo-body { padding: 16px; }
+  .promo-badge {
+    display: inline-block; padding: 3px 10px; border-radius: 99px;
+    background: var(--brand); color: var(--brand-ink);
+    font-size: 11.5px; font-weight: 900; margin-bottom: 8px;
+  }
+  .promo h2 { font-size: 18px; font-weight: 900; margin-bottom: 4px; }
+  .promo p { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
+
+  /* ── الدفع (إنستاباي والمحافظ) ── */
+  .pay-list { display: flex; flex-direction: column; gap: 10px; }
+  .pay-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px; border-radius: 16px;
+    background: var(--pill-bg); border: 1px solid var(--card-border);
+  }
+  .pay-badge {
+    width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
+    display: grid; place-items: center; font-weight: 900; font-size: 18px; color: #fff;
+  }
+  .pay-info { flex: 1; min-width: 0; }
+  .pay-label { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  .pay-val {
+    font-size: 15px; font-weight: 900; direction: ltr; text-align: right;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .pay-btns { display: flex; gap: 6px; flex-shrink: 0; }
+  .mini-btn {
+    border: 1px solid var(--card-border); background: var(--bg2); color: var(--ink);
+    border-radius: 11px; padding: 8px 11px; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; font-family: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .mini-btn.accent { background: var(--brand); color: var(--brand-ink); border-color: transparent; }
+
+  /* ── كتالوج العروض ── */
+  .offers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .offer-card {
+    background: var(--pill-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .offer-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: var(--bg); display: block; }
+  .offer-body { padding: 10px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .offer-title { font-size: 13.5px; font-weight: 800; line-height: 1.35; }
+  .offer-price { font-size: 14px; font-weight: 900; color: var(--brand); margin-top: auto; }
+  .offer-cta {
+    margin-top: 4px; text-align: center; padding: 7px 8px; border-radius: 10px;
+    background: var(--brand); color: var(--brand-ink); font-weight: 800; font-size: 12px;
+    text-decoration: none; display: block;
+  }
+
+  /* ── روابط السوشيال ── */
+  .links-list { display: flex; flex-direction: column; gap: 9px; }
+  .link-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px; border-radius: 16px;
+    background: var(--pill-bg); border: 1px solid var(--card-border);
+    color: var(--ink); text-decoration: none; font-weight: 800; font-size: 14.5px;
+    transition: transform .15s, border-color .15s;
+  }
+  .link-row:hover { border-color: var(--brand); transform: translateY(-1px); }
+  .link-ico {
+    width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
+    display: grid; place-items: center; font-size: 18px; color: #fff;
+  }
+  .link-title { flex: 1; }
+  .link-arrow { color: var(--muted); font-size: 16px; }
+
+  /* ── الواي فاي ── */
+  .wifi-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px; border-radius: 15px; background: var(--pill-bg); border: 1px solid var(--card-border);
+  }
+  .wifi-ssid { font-weight: 900; font-size: 15px; }
+  .wifi-pass { font-size: 12.5px; color: var(--muted); font-family: monospace; }
+
+  /* ── التحميل والحالات ── */
+  .state-box {
+    margin-top: 44px; padding: 32px 22px; text-align: center;
+  }
+  .state-ico { font-size: 46px; margin-bottom: 10px; }
+  .spinner {
+    width: 38px; height: 38px; border-radius: 50%; margin: 0 auto 14px;
+    border: 3.5px solid var(--card-border); border-top-color: var(--brand);
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .toast {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(16px);
+    background: #111827; color: #fff; padding: 10px 18px; border-radius: 999px;
+    font-weight: 800; font-size: 13.5px; z-index: 50; opacity: 0; pointer-events: none;
+    border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 12px 30px rgba(0,0,0,.45);
+    transition: opacity .2s, transform .2s;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  footer {
+    text-align: center; margin-top: 8px; font-size: 12px; color: var(--muted); font-weight: 700;
+  }
+  footer a { color: var(--brand); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="aura"></div>
+<main class="shell" id="app">
+  <div class="card state-box">
+    <div class="spinner"></div>
+    <div style="font-weight:800; font-size:16px">جاري تحميل صفحة المحل...</div>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const SB_URL = 'https://dpqdkupqfmzcifyrduja.supabase.co';
+const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRwcWRrdXBxZm16Y2lmeXJkdWphIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg0NDY0MzEsImV4cCI6MjA5NDAyMjQzMX0.Zg9NzQBMu7PMivDMS-pMGxCl8gO8GGtFipQOwNkJet8';
+
+const el = (tag, cls, text) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined && text !== null) n.textContent = text;
+  return n;
+};
+
+const safeUrl = (u, allowTel = false) => {
+  if (!u || typeof u !== 'string') return '';
+  const t = u.trim();
+  if (/^https?:\/\//i.test(t)) return t;
+  if (allowTel && /^(tel:|mailto:)/i.test(t)) return t;
+  if (!t.includes(':') && t.includes('.')) return 'https://' + t;
+  return '';
+};
+
+const safeColor = (c) => /^#[0-9a-fA-F]{6}$/.test((c || '').trim()) ? c.trim() : '#D4AF37';
+
+const showToast = (msg) => {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tTimer);
+  window._tTimer = setTimeout(() => t.classList.remove('show'), 2200);
+};
+
+const copyText = async (txt, msg = 'تم النسخ ✓') => {
+  try {
+    await navigator.clipboard.writeText(txt);
+    showToast(msg);
+  } catch {
+    const i = document.createElement('input');
+    i.value = txt;
+    document.body.appendChild(i);
+    i.select();
+    document.execCommand('copy');
+    i.remove();
+    showToast(msg);
+  }
+};
+
+const cleanWa = (raw) => {
+  let d = (raw || '').replace(/[^\d]/g, '');
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.startsWith('0') && d.length === 11) d = '2' + d;
+  return d;
+};
+
+const platformMeta = {
+  whatsapp:       { icon: '💬', bg: '#16A34A', label: 'واتساب' },
+  facebook:       { icon: 'f',  bg: '#1877F2', label: 'فيسبوك' },
+  instagram:      { icon: '📷', bg: '#E1306C', label: 'إنستجرام' },
+  tiktok:         { icon: '🎵', bg: '#111827', label: 'تيك توك' },
+  youtube:        { icon: '▶',  bg: '#DC2626', label: 'يوتيوب' },
+  google_reviews: { icon: '⭐', bg: '#F59E0B', label: 'تقييم جوجل' },
+  menu:           { icon: '📋', bg: '#8B5CF6', label: 'المنيو / الأسعار' },
+  website:        { icon: '🌐', bg: '#0284C7', label: 'الموقع' },
+  custom:         { icon: '🔗', bg: '#475569', label: 'رابط' },
+};
+
+const payMeta = {
+  instapay:      { icon: '⚡', bg: '#6D28D9', name: 'إنستاباي InstaPay' },
+  vodafone_cash: { icon: '📱', bg: '#DC2626', name: 'فودافون كاش' },
+  orange_cash:   { icon: '🟠', bg: '#EA580C', name: 'أورانج كاش' },
+  etisalat_cash: { icon: '🟢', bg: '#16A34A', name: 'اتصالات كاش' },
+  we_pay:        { icon: '💜', bg: '#7C3AED', name: 'وي باي WE Pay' },
+  bank:          { icon: '🏦', bg: '#0369A1', name: 'حساب بنكي' },
+};
+
+async function sbGet(path) {
+  const r = await fetch(`${SB_URL}/rest/v1/${path}`, {
+    headers: { apikey: SB_ANON, Authorization: `Bearer ${SB_ANON}` },
+  });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+
+function sbRpc(name, body, keepalive = false) {
+  return fetch(`${SB_URL}/rest/v1/rpc/${name}`, {
+    method: 'POST',
+    keepalive,
+    headers: {
+      apikey: SB_ANON,
+      Authorization: `Bearer ${SB_ANON}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(body),
+  }).catch(() => {});
+}
+
+function downloadVCard(m) {
+  const lines = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    `FN:${m.name || ''}`,
+    m.tagline ? `ORG:${m.tagline}` : '',
+    m.phone ? `TEL;TYPE=CELL:${m.phone}` : '',
+    m.whatsapp && m.whatsapp !== m.phone ? `TEL;TYPE=VOICE:${m.whatsapp}` : '',
+    m.address ? `ADR;TYPE=WORK:;;${m.address};;;;` : '',
+    `URL:${location.href}`,
+    'END:VCARD',
+  ].filter(Boolean).join('\n');
+  const blob = new Blob([lines], { type: 'text/vcard;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${m.slug || 'shop'}.vcf`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+function renderEmpty(icon, title, sub) {
+  const root = document.getElementById('app');
+  root.innerHTML = '';
+  const box = el('div', 'card state-box');
+  box.appendChild(el('div', 'state-ico', icon));
+  box.appendChild(el('div', '', title)).style.cssText = 'font-size:19px;font-weight:900;margin-bottom:6px';
+  const s = el('div', '', sub);
+  s.style.cssText = 'color:var(--muted);font-size:14px';
+  box.appendChild(s);
+  root.appendChild(box);
+}
+
+async function boot() {
+  const params = new URLSearchParams(location.search);
+  const slug = (params.get('s') || params.get('slug') || '').trim().toLowerCase();
+  if (!slug) {
+    renderEmpty('📱', 'بطاقة المحل الذكية', 'افتح الرابط الصحيح بكود المحل (?s=slug) من QR الكارت.');
+    return;
+  }
+
+  try {
+    const merchants = await sbGet(`qr_merchants?slug=eq.${encodeURIComponent(slug)}&select=*`);
+    if (!merchants.length) {
+      renderEmpty('🔒', 'الصفحة غير مفعلة حالياً', 'تأكد من الرابط أو راجع إدارة المحل لتفعيل الاشتراك.');
+      return;
+    }
+    const m = merchants[0];
+
+    // تطبيق الثيم واللون
+    document.body.className = `theme-${m.theme_preset || 'dark_gold'}`;
+    const brand = safeColor(m.primary_color);
+    document.documentElement.style.setProperty('--brand', brand);
+    // حساب تباين مناسب للنص فوق اللون الأساسي
+    const rgb = parseInt(brand.slice(1), 16);
+    const lum = (0.299 * ((rgb >> 16) & 255) + 0.587 * ((rgb >> 8) & 255) + 0.114 * (rgb & 255)) / 255;
+    document.documentElement.style.setProperty('--brand-ink', lum > 0.58 ? '#111827' : '#FFFFFF');
+    document.title = `${m.name} — البطاقة الذكية`;
+
+    sbRpc('qr_increment_view', { p_slug: slug });
+
+    const [links, payments, offers] = await Promise.all([
+      sbGet(`qr_merchant_links?merchant_id=eq.${m.id}&is_active=eq.true&order=sort_order.asc`),
+      sbGet(`qr_merchant_payments?merchant_id=eq.${m.id}&is_active=eq.true&order=sort_order.asc`),
+      sbGet(`qr_merchant_offers?merchant_id=eq.${m.id}&is_active=eq.true&order=sort_order.asc`),
+    ]);
+
+    const root = document.getElementById('app');
+    root.innerHTML = '';
+
+    // 1. الهيرو
+    const hero = el('section', 'card hero');
+    const logoWrap = el('div', 'logo-wrap');
+    const logoIn = el('div', 'logo-inner');
+    const logoSafe = safeUrl(m.logo_url);
+    if (logoSafe) {
+      const img = el('img');
+      img.src = logoSafe;
+      img.alt = m.name;
+      img.onerror = () => { img.remove(); logoIn.textContent = (m.name || '🏪').trim().slice(0, 2); };
+      logoIn.appendChild(img);
+    } else {
+      logoIn.textContent = (m.name || '🏪').trim().slice(0, 2);
+    }
+    logoWrap.appendChild(logoIn);
+    hero.appendChild(logoWrap);
+
+    const h1 = el('h1', 'shop-name');
+    h1.appendChild(el('span', '', m.name));
+    const badge = el('span', 'verified', '✓');
+    badge.title = 'موثق';
+    h1.appendChild(badge);
+    hero.appendChild(h1);
+
+    if (m.tagline) hero.appendChild(el('p', 'tagline', m.tagline));
+
+    if (m.address || safeUrl(m.maps_url)) {
+      const mapHref = safeUrl(m.maps_url);
+      const chip = el(mapHref ? 'a' : 'span', 'addr-chip', `📍 ${m.address || 'موقع المحل على الخريطة'}`);
+      if (mapHref) { chip.href = mapHref; chip.target = '_blank'; chip.rel = 'noopener'; }
+      hero.appendChild(chip);
+    }
+
+    const actions = el('div', 'actions');
+    const waDigits = cleanWa(m.whatsapp || m.phone);
+    if (m.phone) {
+      const callA = el('a', 'act primary', '📞 اتصال مباشر');
+      callA.href = `tel:${m.phone.replace(/[^\d+]/g, '')}`;
+      actions.appendChild(callA);
+    }
+    if (waDigits) {
+      const waA = el('a', 'act wa', '💬 واتساب');
+      waA.href = `https://wa.me/${waDigits}`;
+      waA.target = '_blank'; waA.rel = 'noopener';
+      actions.appendChild(waA);
+    }
+    const saveBtn = el('button', `act ghost${(!m.phone && !waDigits) ? ' full' : ''}`, '👤 حفظ الرقم');
+    saveBtn.type = 'button';
+    saveBtn.onclick = () => downloadVCard(m);
+    actions.appendChild(saveBtn);
+
+    const shareBtn = el('button', 'act ghost', '📤 مشاركة');
+    shareBtn.type = 'button';
+    shareBtn.onclick = async () => {
+      if (navigator.share) {
+        try { await navigator.share({ title: m.name, url: location.href }); return; } catch {}
+      }
+      copyText(location.href, 'تم نسخ رابط المحل ✓');
+    };
+    actions.appendChild(shareBtn);
+    hero.appendChild(actions);
+    root.appendChild(hero);
+
+    // 2. بانر العرض والدعاية
+    if (m.promo_enabled && (m.promo_title || m.promo_image_url)) {
+      const pCard = el('section', 'card promo');
+      const pImg = safeUrl(m.promo_image_url);
+      if (pImg) {
+        const img = el('img', 'promo-img');
+        img.src = pImg; img.alt = m.promo_title || 'عرض';
+        pCard.appendChild(img);
+      }
+      const pb = el('div', 'promo-body');
+      pb.appendChild(el('span', 'promo-badge', '🔥 عرض مميز'));
+      if (m.promo_title) pb.appendChild(el('h2', '', m.promo_title));
+      if (m.promo_subtitle) pb.appendChild(el('p', '', m.promo_subtitle));
+      const ctaUrl = safeUrl(m.promo_cta_url) || (waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent('مرحباً، بخصوص العرض: ' + (m.promo_title || m.name))}` : '');
+      if (ctaUrl) {
+        const cta = el('a', 'act primary full', m.promo_cta_text || 'اطلب العرض الآن');
+        cta.href = ctaUrl; cta.target = '_blank'; cta.rel = 'noopener';
+        pb.appendChild(cta);
+      }
+      pCard.appendChild(pb);
+      root.appendChild(pCard);
+    }
+
+    // 3. وسائل الدفع (InstaPay والمحافظ)
+    if (payments.length) {
+      const sec = el('section', 'card sec-card');
+      const head = el('div', 'sec-head');
+      const st = el('div', 'sec-title');
+      st.appendChild(el('span', 'dot'));
+      st.appendChild(el('span', '', 'الدفع السريع والتحويل'));
+      head.appendChild(st);
+      sec.appendChild(head);
+
+      const list = el('div', 'pay-list');
+      for (const p of payments) {
+        const meta = payMeta[p.type] || { icon: '💳', bg: '#475569', name: p.type };
+        const row = el('div', 'pay-item');
+        const bd = el('div', 'pay-badge', meta.icon);
+        bd.style.background = meta.bg;
+        row.appendChild(bd);
+
+        const info = el('div', 'pay-info');
+        info.appendChild(el('div', 'pay-label', p.label || meta.name));
+        info.appendChild(el('div', 'pay-val', p.value));
+        row.appendChild(info);
+
+        const btns = el('div', 'pay-btns');
+        const cp = el('button', 'mini-btn', 'نسخ');
+        cp.type = 'button';
+        cp.onclick = () => copyText(p.value, `تم نسخ ${p.label || meta.name} ✓`);
+        btns.appendChild(cp);
+
+        const dUrl = safeUrl(p.direct_url);
+        if (dUrl) {
+          const go = el('a', 'mini-btn accent', 'ادفع ↗');
+          go.href = dUrl; go.target = '_blank'; go.rel = 'noopener';
+          btns.appendChild(go);
+        }
+        row.appendChild(btns);
+        list.appendChild(row);
+      }
+      sec.appendChild(list);
+      root.appendChild(sec);
+    }
+
+    // 4. كتالوج العروض المصغر
+    if (offers.length) {
+      const sec = el('section', 'card sec-card');
+      const head = el('div', 'sec-head');
+      const st = el('div', 'sec-title');
+      st.appendChild(el('span', 'dot'));
+      st.appendChild(el('span', '', 'أحدث العروض'));
+      head.appendChild(st);
+      sec.appendChild(head);
+
+      const grid = el('div', 'offers-grid');
+      for (const o of offers) {
+        const oc = el('div', 'offer-card');
+        const imgUrl = safeUrl(o.image_url);
+        if (imgUrl) {
+          const im = el('img', 'offer-img');
+          im.src = imgUrl; im.alt = o.title; im.loading = 'lazy';
+          oc.appendChild(im);
+        }
+        const ob = el('div', 'offer-body');
+        ob.appendChild(el('div', 'offer-title', o.title));
+        if (o.price) ob.appendChild(el('div', 'offer-price', o.price));
+        if (waDigits) {
+          const ord = el('a', 'offer-cta', 'اطلب واتساب');
+          ord.href = `https://wa.me/${waDigits}?text=${encodeURIComponent(`مرحباً، أريد الاستفسار عن: ${o.title}${o.price ? ' (' + o.price + ')' : ''}`)}`;
+          ord.target = '_blank'; ord.rel = 'noopener';
+          ob.appendChild(ord);
+        }
+        oc.appendChild(ob);
+        grid.appendChild(oc);
+      }
+      sec.appendChild(grid);
+      root.appendChild(sec);
+    }
+
+    // 5. روابط السوشيال ميديا
+    if (links.length) {
+      const sec = el('section', 'card sec-card');
+      const head = el('div', 'sec-head');
+      const st = el('div', 'sec-title');
+      st.appendChild(el('span', 'dot'));
+      st.appendChild(el('span', '', 'تواصل معنا وتابعنا'));
+      head.appendChild(st);
+      sec.appendChild(head);
+
+      const list = el('div', 'links-list');
+      for (const l of links) {
+        const href = safeUrl(l.url, true);
+        if (!href) continue;
+        const meta = platformMeta[l.platform] || platformMeta.custom;
+        const row = el('a', 'link-row');
+        row.href = href; row.target = '_blank'; row.rel = 'noopener';
+        row.onclick = () => sbRpc('qr_increment_click', { p_link_id: l.id }, true);
+
+        const ico = el('span', 'link-ico', meta.icon);
+        ico.style.background = meta.bg;
+        row.appendChild(ico);
+        row.appendChild(el('span', 'link-title', l.title || meta.label));
+        row.appendChild(el('span', 'link-arrow', '←'));
+        list.appendChild(row);
+      }
+      sec.appendChild(list);
+      root.appendChild(sec);
+    }
+
+    // 6. الواي فاي للزوار
+    if (m.wifi_ssid) {
+      const sec = el('section', 'card sec-card');
+      const head = el('div', 'sec-head');
+      const st = el('div', 'sec-title');
+      st.appendChild(el('span', 'dot'));
+      st.appendChild(el('span', '', 'واي فاي العملاء'));
+      head.appendChild(st);
+      sec.appendChild(head);
+
+      const row = el('div', 'wifi-row');
+      const info = el('div');
+      info.appendChild(el('div', 'wifi-ssid', `📶 ${m.wifi_ssid}`));
+      info.appendChild(el('div', 'wifi-pass', m.wifi_security === 'nopass' ? 'شبكة مفتوحة بدون كلمة سر' : `كلمة السر: ${m.wifi_password || ''}`));
+      row.appendChild(info);
+
+      if (m.wifi_password && m.wifi_security !== 'nopass') {
+        const cp = el('button', 'mini-btn accent', 'نسخ الباسورد');
+        cp.type = 'button';
+        cp.onclick = () => copyText(m.wifi_password, 'تم نسخ باسورد الواي فاي ✓');
+        row.appendChild(cp);
+      }
+      sec.appendChild(row);
+      root.appendChild(sec);
+    }
+
+    const foot = el('footer');
+    foot.appendChild(el('span', '', 'بطاقة ذكية مدعومة من '));
+    const link = el('a', '', 'الشبح برو');
+    link.href = './';
+    foot.appendChild(link);
+    root.appendChild(foot);
+  } catch (e) {
+    renderEmpty('⚠️', 'تعذر تحميل الصفحة الآن', 'تأكد من اتصالك بالإنترنت وأعد المحاولة.');
+  }
+}
+
+boot();
+</script>
+</body>
+</html>
